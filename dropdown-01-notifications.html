@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Notifications Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.notif-panel { position:fixed; top:64px; right:16px; width:380px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); z-index:300; overflow:hidden; }
+.panel-header { padding:16px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.panel-title { font-size:14px; font-weight:800; color:var(--text-primary); }
+.unread-count { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; background:var(--red); color:#fff; font-size:11px; font-weight:700; border-radius:var(--radius-full); padding:0 5px; }
+.notif-list { max-height:420px; overflow-y:auto; }
+.notif-item { display:flex; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .1s; position:relative; }
+.notif-item:hover { background:var(--surface-2); }
+.notif-item.unread { background:rgba(27,43,75,0.03); }
+.notif-item:last-child { border-bottom:none; }
+.notif-unread-dot { position:absolute; top:18px; right:14px; width:7px; height:7px; border-radius:50%; background:var(--red); }
+.notif-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.notif-text { font-size:13px; color:var(--text-primary); line-height:1.5; }
+.notif-text strong { font-weight:700; }
+.notif-time { font-size:12px; color:var(--text-muted); margin-top:3px; }
+.panel-footer { padding:12px 18px; border-top:1px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:space-between; }
+</style>
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+
+<!-- Full app shell behind -->
+<div style="position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--navy);z-index:1;"></div>
+<div style="position:fixed;left:240px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid var(--border);z-index:2;display:flex;align-items:center;padding:0 28px;gap:16px;">
+  <div style="font-size:17px;font-weight:700;color:var(--text-primary);">Dashboard</div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+    <!-- Bell icon (active state) -->
+    <div class="icon-btn" style="background:rgba(27,43,75,0.08);border-color:var(--navy);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <div class="notif-dot"></div>
+    </div>
+    <!-- Avatar -->
+    <div class="avatar">PS</div>
+  </div>
+</div>
+<div style="position:fixed;left:240px;right:0;top:64px;bottom:0;padding:28px;background:var(--bg);z-index:1;opacity:0.5;">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;">
+    <div style="height:100px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+    <div style="height:100px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+    <div style="height:100px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+    <div style="height:100px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+  </div>
+</div>
+
+<!-- Notifications Panel -->
+<div class="notif-panel">
+  <div class="panel-header">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="panel-title">Notifications</div>
+      <div class="unread-count">4</div>
+    </div>
+    <a style="font-size:12px;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;">Mark all read</a>
+  </div>
+
+  <div class="notif-list">
+    <!-- Unread 1 -->
+    <div class="notif-item unread">
+      <div class="notif-icon" style="background:var(--success-bg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div style="flex:1;padding-right:14px;">
+        <div class="notif-text"><strong>Arjun Mehta</strong> was shortlisted for <strong>Senior Frontend Dev</strong> at TechCorp India</div>
+        <div class="notif-time">2 minutes ago</div>
+      </div>
+      <div class="notif-unread-dot"></div>
+    </div>
+
+    <!-- Unread 2 -->
+    <div class="notif-item unread">
+      <div class="notif-icon" style="background:rgba(27,43,75,0.08);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div style="flex:1;padding-right:14px;">
+        <div class="notif-text">JD document <strong>"Data Engineer — DataSynth"</strong> uploaded and AI extraction completed</div>
+        <div class="notif-time">15 minutes ago</div>
+      </div>
+      <div class="notif-unread-dot"></div>
+    </div>
+
+    <!-- Unread 3 -->
+    <div class="notif-item unread">
+      <div class="notif-icon" style="background:var(--success-bg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div style="flex:1;padding-right:14px;">
+        <div class="notif-text">Offer letter sent to <strong>Priya Kapoor</strong> — awaiting acceptance</div>
+        <div class="notif-time">1 hour ago</div>
+      </div>
+      <div class="notif-unread-dot"></div>
+    </div>
+
+    <!-- Unread 4 -->
+    <div class="notif-item unread">
+      <div class="notif-icon" style="background:var(--warning-bg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div style="flex:1;padding-right:14px;">
+        <div class="notif-text">JD <strong>"Product Manager — Nexus Labs"</strong> has been open for <strong>45 days</strong> with no offers</div>
+        <div class="notif-time">3 hours ago</div>
+      </div>
+      <div class="notif-unread-dot"></div>
+    </div>
+
+    <!-- Read -->
+    <div class="notif-item">
+      <div class="notif-icon" style="background:var(--info-bg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="notif-text">New user <strong>Ananya Sharma</strong> joined as <strong>HR Manager</strong></div>
+        <div class="notif-time">Yesterday · 4:22 PM</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon" style="background:var(--success-bg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="notif-text">JD <strong>"Senior Frontend Developer"</strong> published successfully</div>
+        <div class="notif-time">Yesterday · 11:00 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <span style="font-size:12px;color:var(--text-muted);">Showing 6 of 18 notifications</span>
+    <a style="font-size:12px;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;">View all →</a>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

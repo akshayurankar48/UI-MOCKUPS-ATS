@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Partner Onboarding: Specialization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; margin:0; background:var(--bg); }
+.ob-topbar { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border); height:72px; display:flex; align-items:center; padding:0 40px; }
+.ob-topbar-left { display:flex; align-items:center; gap:10px; flex-shrink:0; min-width:200px; }
+.ob-topbar-center { flex:1; display:flex; justify-content:center; padding:0 20px; }
+.ob-topbar-right { display:flex; align-items:center; gap:10px; flex-shrink:0; justify-content:flex-end; min-width:200px; }
+.ob-logo-name { font-size:15px; font-weight:700; color:var(--navy); }
+.ob-avatar { width:30px; height:30px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; flex-shrink:0; }
+.ob-step-track { display:flex; align-items:center; width:100%; max-width:560px; }
+.ob-step-num { width:34px; height:34px; border-radius:50%; border:2px solid var(--border-strong); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--text-muted); flex-shrink:0; background:#fff; transition:all .2s; }
+.ob-step-num.active { border-color:var(--primary); color:var(--primary); box-shadow:0 0 0 4px rgba(99,102,241,0.1); background:#fff; }
+.ob-step-num.done { border-color:var(--success); background:var(--success); color:#fff; }
+.ob-step-line { flex:1; height:2px; background:var(--border); }
+.ob-step-line.done { background:var(--success); }
+.ob-content { background:var(--bg); padding:32px 40px; min-height:calc(100vh - 72px); display:flex; flex-direction:column; align-items:center; }
+.ob-card { background:var(--surface); border-radius:14px; border:1px solid var(--border); box-shadow:0 1px 2px rgba(0,0,0,0.06); width:100%; max-width:820px; padding:28px; }
+.ob-card-header { margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; }
+.ob-card-title { font-size:17px; font-weight:800; color:var(--text-primary); letter-spacing:-0.3px; }
+.ob-card-sub { font-size:12.5px; color:var(--text-muted); margin-top:4px; }
+.ob-card-body { display:flex; flex-direction:column; gap:20px; }
+.ob-card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:20px; border-top:1px solid var(--border); }
+.section-divider { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); padding:2px 0 8px 10px; border-bottom:1px solid var(--border); border-left:3px solid var(--primary); }
+.required-star { color:var(--red); }
+
+/* Domain / geography chip toggle */
+.chip-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.domain-chip { display:inline-flex; align-items:center; padding:7px 14px; border:1.5px solid var(--border); border-radius:var(--radius-full); font-size:12.5px; font-weight:600; color:var(--text-secondary); cursor:pointer; transition:all .15s; user-select:none; background:var(--surface); }
+.domain-chip:hover { border-color:var(--border-strong); color:var(--text-primary); }
+.domain-chip.selected { background:rgba(27,43,75,0.08); color:var(--navy); border-color:rgba(27,43,75,0.3); }
+
+/* Skills tag input */
+.skills-wrap { display:flex; flex-wrap:wrap; gap:6px; padding:8px; border:1.5px solid var(--border); border-radius:var(--radius-sm); min-height:42px; cursor:text; }
+.skill-tag { display:inline-flex; align-items:center; gap:5px; background:rgba(27,43,75,0.08); color:var(--navy); border:1px solid rgba(27,43,75,0.15); padding:3px 9px; border-radius:var(--radius-full); font-size:12px; font-weight:600; }
+.skill-tag span { cursor:pointer; color:var(--text-muted); font-size:14px; line-height:1; }
+
+/* Hiring model card */
+.form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.model-card { border:2px solid var(--border); border-radius:var(--radius); padding:12px 14px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s; }
+.model-card:has(input[type=checkbox]:checked) { border-color:rgba(27,43,75,0.3); background:rgba(27,43,75,0.02); }
+.model-card-top { display:flex; align-items:center; gap:10px; }
+.model-card-top input[type=checkbox] { width:16px; height:16px; accent-color:var(--navy); cursor:pointer; flex-shrink:0; }
+.model-card-name { font-size:13px; font-weight:700; color:var(--navy); }
+.model-card-desc { font-size:11.5px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- Top bar with integrated step track -->
+<div class="ob-topbar">
+  <div class="ob-topbar-left">
+    <img src="logo-2048x690.png" alt="DeUS ATS" style="height:32px;width:auto;opacity:0.9;">
+    <span class="ob-logo-name">DeUS ATS</span>
+  </div>
+  <div class="ob-topbar-center">
+    <div class="ob-step-track">
+      <div class="ob-step-num done">✓</div>
+      <div class="ob-step-line done"></div>
+      <div class="ob-step-num done">✓</div>
+      <div class="ob-step-line done"></div>
+      <div class="ob-step-num active">3</div>
+      <div class="ob-step-line"></div>
+      <div class="ob-step-num">4</div>
+    </div>
+  </div>
+  <div class="ob-topbar-right">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);">
+      <div class="ob-avatar">TB</div>
+      <span style="font-size:12.5px;font-weight:600;color:var(--text-primary);">TalentBridge Consulting</span>
+    </div>
+    <button class="btn btn-ghost btn-sm btn-save-exit">Save &amp; Exit</button>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="ob-content">
+  <div class="ob-card">
+
+    <div class="ob-card-header">
+      <div>
+        <div class="ob-card-title">Specialization</div>
+        <div class="ob-card-sub">Help us match you to the right job descriptions — select all that apply</div>
+      </div>
+      <span class="badge badge-navy" style="margin-top:2px;">Step 3 of 4</span>
+    </div>
+
+    <div class="ob-card-body">
+
+      <!-- Technology Domains -->
+      <div class="section-divider">Industry Domains <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted);margin-left:6px;">Select all that apply</span></div>
+
+      <div class="chip-grid">
+        <div class="domain-chip selected">Information Technology</div>
+        <div class="domain-chip selected">BFSI</div>
+        <div class="domain-chip">Healthcare</div>
+        <div class="domain-chip">E-commerce</div>
+        <div class="domain-chip">Manufacturing</div>
+        <div class="domain-chip">Consulting</div>
+        <div class="domain-chip">Retail</div>
+        <div class="domain-chip">Real Estate</div>
+        <div class="domain-chip">Education</div>
+        <div class="domain-chip">Pharma &amp; Life Sciences</div>
+        <div class="domain-chip">FMCG</div>
+        <div class="domain-chip">Logistics &amp; Supply Chain</div>
+      </div>
+
+      <!-- Roles & Skills -->
+      <div class="section-divider" style="margin-top:4px;">Roles &amp; Skills Specialized In</div>
+
+      <div class="input-group">
+        <label class="label">Add key roles or skills your team recruits for</label>
+        <div class="skills-wrap">
+          <div class="skill-tag">Frontend Development <span>×</span></div>
+          <div class="skill-tag">Backend Engineering <span>×</span></div>
+          <div class="skill-tag">Data Engineering <span>×</span></div>
+          <div class="skill-tag">Product Management <span>×</span></div>
+          <div class="skill-tag">DevOps &amp; Cloud <span>×</span></div>
+          <div class="skill-tag">QA &amp; Testing <span>×</span></div>
+          <input style="border:none;outline:none;font-size:13px;font-family:inherit;background:transparent;min-width:140px;" placeholder="Type and press Enter…">
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">Press Enter after each role to add it as a tag</div>
+      </div>
+
+      <!-- Geography -->
+      <div class="section-divider" style="margin-top:4px;">Geography Coverage <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted);margin-left:6px;">Cities / regions you actively source from</span></div>
+
+      <div class="chip-grid">
+        <div class="domain-chip selected">Bangalore</div>
+        <div class="domain-chip selected">Mumbai</div>
+        <div class="domain-chip selected">Pune</div>
+        <div class="domain-chip">Delhi NCR</div>
+        <div class="domain-chip">Hyderabad</div>
+        <div class="domain-chip">Chennai</div>
+        <div class="domain-chip">Kolkata</div>
+        <div class="domain-chip">Ahmedabad</div>
+        <div class="domain-chip">Remote / Pan India</div>
+      </div>
+
+      <!-- Hiring Models -->
+      <div class="section-divider" style="margin-top:4px;">Hiring Models &amp; Margins</div>
+
+      <div class="form-row-3">
+        <div class="model-card">
+          <div class="model-card-top">
+            <input type="checkbox" id="fte" checked>
+            <div>
+              <div class="model-card-name">FTE Model</div>
+              <div class="model-card-desc">Full-time employment placement</div>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="label" style="font-size:11px;">Margin %</label>
+            <input class="input" value="8.5" placeholder="e.g. 8.5" style="padding:7px 10px;font-size:13px;">
+          </div>
+        </div>
+
+        <div class="model-card">
+          <div class="model-card-top">
+            <input type="checkbox" id="c2h">
+            <div>
+              <div class="model-card-name" style="color:var(--text-secondary);">C2H Model</div>
+              <div class="model-card-desc">Contract to hire</div>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="label" style="font-size:11px;">Margin %</label>
+            <input class="input" placeholder="e.g. 10" style="padding:7px 10px;font-size:13px;" disabled>
+          </div>
+        </div>
+
+        <div class="model-card">
+          <div class="model-card-top">
+            <input type="checkbox" id="c2c">
+            <div>
+              <div class="model-card-name" style="color:var(--text-secondary);">C2C Model</div>
+              <div class="model-card-desc">Contract to contract</div>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="label" style="font-size:11px;">Margin %</label>
+            <input class="input" placeholder="e.g. 12" style="padding:7px 10px;font-size:13px;" disabled>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /ob-card-body -->
+
+    <div class="ob-card-footer">
+      <button class="btn btn-ghost btn-back" style="display:flex;align-items:center;gap:7px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:12px;color:var(--text-muted);">2 domains · 3 cities · 6 roles selected</span>
+        <button class="btn btn-primary btn-continue" style="display:flex;align-items:center;gap:8px;">
+          Save &amp; Continue
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /ob-card -->
+</div>
+
+<script src="_interactions.js"></script>
+</body>
+</html>

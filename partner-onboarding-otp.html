@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — OTP Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; margin:0; background:var(--bg); }
+.ob-topbar { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border); height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 40px; }
+.ob-topbar-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.ob-topbar-name { font-size:15px; font-weight:700; color:var(--navy); }
+.ob-topbar-help { font-size:12.5px; color:var(--text-muted); }
+.ob-topbar-help a { color:var(--navy); font-weight:600; text-decoration:none; }
+.ob-topbar-help a:hover { text-decoration:underline; }
+
+.otp-page-body { min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+
+.otp-card { background:var(--surface); border-radius:20px; border:1px solid var(--border); box-shadow:0 4px 24px rgba(0,0,0,0.07); width:440px; padding:40px 36px; text-align:center; }
+.otp-icon { width:72px; height:72px; border-radius:50%; background:rgba(99,102,241,0.1); border:1.5px solid rgba(99,102,241,0.2); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+.otp-title { font-size:22px; font-weight:800; color:var(--text-primary); letter-spacing:-0.4px; }
+.otp-sub { font-size:13.5px; color:var(--text-muted); margin-top:8px; line-height:1.55; max-width:300px; margin-left:auto; margin-right:auto; }
+.otp-sub strong { color:var(--text-primary); font-weight:600; }
+
+.otp-inputs { display:flex; gap:10px; justify-content:center; margin:28px 0; }
+.otp-box { width:52px; height:60px; border:2px solid var(--border); border-radius:var(--radius); text-align:center; font-size:24px; font-weight:800; color:var(--navy); outline:none; background:var(--surface); transition:all .15s; font-family:inherit; }
+.otp-box:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(27,43,75,0.08); }
+.otp-box.filled { border-color:var(--navy); background:rgba(27,43,75,0.04); }
+.otp-box.error { border-color:var(--error); box-shadow:0 0 0 3px rgba(239,68,68,0.1); }
+
+.otp-meta { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+.otp-resend { font-size:12.5px; color:var(--text-muted); }
+.otp-back { font-size:12.5px; font-weight:600; color:var(--navy); text-decoration:none; display:flex; align-items:center; gap:4px; }
+.otp-back:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="ob-topbar">
+  <div class="ob-topbar-logo">
+    <img src="logo-2048x690.png" alt="DeUS ATS" style="height:32px;width:auto;opacity:0.9;">
+    <span class="ob-topbar-name">DeUS ATS</span>
+  </div>
+  <div class="ob-topbar-help">Need help? &nbsp;<a href="#">partners@deus.com</a></div>
+</div>
+
+<!-- OTP Card -->
+<div class="otp-page-body">
+  <div class="otp-card">
+
+    <!-- Icon -->
+    <div class="otp-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+
+    <div class="otp-title">Verify your identity</div>
+    <div class="otp-sub">We sent a 6-digit code to <strong>venkat@talentbridge.in</strong> and <strong>+91 90001 11111</strong></div>
+
+    <!-- OTP boxes (3 filled as mockup state) -->
+    <div class="otp-inputs">
+      <input class="otp-box filled" maxlength="1" value="4">
+      <input class="otp-box filled" maxlength="1" value="2">
+      <input class="otp-box filled" maxlength="1" value="8">
+      <input class="otp-box" maxlength="1" placeholder="·">
+      <input class="otp-box" maxlength="1" placeholder="·">
+      <input class="otp-box" maxlength="1" placeholder="·">
+    </div>
+
+    <button class="btn btn-primary btn-continue" style="width:100%;justify-content:center;padding:13px;font-size:14px;">
+      Verify &amp; Continue →
+    </button>
+
+    <div class="otp-meta">
+      <div class="otp-resend">Resend code in <strong>0:45</strong></div>
+      <a href="partner-onboarding-start.html" class="otp-back btn-back">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Change details
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="_interactions.js"></script>
+</body>
+</html>

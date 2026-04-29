@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Trackers: Profile Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+<div class="app">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Job Descriptions</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates</div>
+      <div class="nav-item active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Company</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Partners</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">Trackers</div>
+    <div class="header-actions">
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar">PS</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Trackers</h1>
+        <p>Monitor offers, submissions, and placement pipeline</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
+        <button class="btn btn-primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Entry</button>
+      </div>
+    </div>
+
+    <!-- Tabs — Profile tab active -->
+    <div class="tabs">
+      <div class="tab">Offer Tracking</div>
+      <div class="tab active">Profile Tracking</div>
+    </div>
+
+    <!-- Summary stats -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;">
+      <div class="kpi-card" style="padding:16px;">
+        <div class="kpi-label">Total Submitted</div>
+        <div class="kpi-value" style="font-size:24px;">48</div>
+        <div class="kpi-change up">↑ 8 this month</div>
+      </div>
+      <div class="kpi-card" style="padding:16px;">
+        <div class="kpi-label">Shortlisted</div>
+        <div class="kpi-value" style="font-size:24px;color:#2563EB;">19</div>
+        <div style="font-size:12px;color:var(--text-muted);">39.6% shortlist rate</div>
+      </div>
+      <div class="kpi-card" style="padding:16px;">
+        <div class="kpi-label">In Interview</div>
+        <div class="kpi-value" style="font-size:24px;color:#D97706;">11</div>
+        <div style="font-size:12px;color:var(--text-muted);">Active interviews</div>
+      </div>
+      <div class="kpi-card" style="padding:16px;">
+        <div class="kpi-label">Offers Out</div>
+        <div class="kpi-value" style="font-size:24px;color:#7C3AED;">6</div>
+        <div style="font-size:12px;color:var(--text-muted);">Pending response</div>
+      </div>
+      <div class="kpi-card" style="padding:16px;">
+        <div class="kpi-label">Rejected</div>
+        <div class="kpi-value" style="font-size:24px;color:#DC2626;">9</div>
+        <div style="font-size:12px;color:var(--text-muted);">18.75% reject rate</div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="search-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search candidates, JDs, companies...">
+      </div>
+      <select class="select"><option>All Stages</option><option>Submitted</option><option>Shortlisted</option><option>Interview</option><option>Offer</option><option>Rejected</option></select>
+      <select class="select"><option>All Partners</option><option>TalentBridge Solutions</option><option>Nexus Staffing</option><option>PeoplEdge Consultants</option></select>
+      <select class="select"><option>All JDs</option><option>Senior Frontend Developer</option><option>Data Engineer</option><option>Product Manager</option></select>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" style="accent-color:var(--navy);"></th>
+              <th>CANDIDATE</th>
+              <th>JD / ROLE</th>
+              <th>COMPANY</th>
+              <th>PARTNER</th>
+              <th>SUBMITTED</th>
+              <th>FEEDBACK</th>
+              <th>STAGE</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--navy);"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;">AM</div>
+                  <div><div style="font-weight:600;font-size:14px;">Arjun Mehta</div><div style="font-size:12px;color:var(--text-muted);">arjun.mehta@email.com</div></div>
+                </div>
+              </td>
+              <td style="font-size:13px;">Senior Frontend Dev</td>
+              <td style="font-size:13px;">TechCorp India</td>
+              <td><span class="tag">TalentBridge</span></td>
+              <td style="font-size:13px;color:var(--text-muted);">Apr 18, 2026</td>
+              <td><span class="badge badge-success badge-dot">Positive</span></td>
+              <td><span class="badge badge-warning badge-dot">Interview</span></td>
+              <td style="text-align:right;"><button class="btn btn-ghost btn-xs">···</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--navy);"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);">PK</div>
+                  <div><div style="font-weight:600;font-size:14px;">Priya Kapoor</div><div style="font-size:12px;color:var(--text-muted);">priya.k@mail.com</div></div>
+                </div>
+              </td>
+              <td style="font-size:13px;">Data Engineer</td>
+              <td style="font-size:13px;">DataSynth Analytics</td>
+              <td><span class="tag">Nexus Staffing</span></td>
+              <td style="font-size:13px;color:var(--text-muted);">Apr 15, 2026</td>
+              <td><span class="badge badge-info badge-dot">Pending</span></td>
+              <td><span class="badge badge-info badge-dot">Shortlisted</span></td>
+              <td style="text-align:right;"><button class="btn btn-ghost btn-xs">···</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--navy);"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#10B981,#059669);">SR</div>
+                  <div><div style="font-weight:600;font-size:14px;">Sanjay Rao</div><div style="font-size:12px;color:var(--text-muted);">s.rao@techmail.com</div></div>
+                </div>
+              </td>
+              <td style="font-size:13px;">Backend Developer</td>
+              <td style="font-size:13px;">CloudStack Systems</td>
+              <td><span class="tag">PeoplEdge</span></td>
+              <td style="font-size:13px;color:var(--text-muted);">Apr 12, 2026</td>
+              <td><span class="badge badge-error badge-dot">Negative</span></td>
+              <td><span class="badge badge-error badge-dot">Rejected</span></td>
+              <td style="text-align:right;"><button class="btn btn-ghost btn-xs">···</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--navy);"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#F59E0B,#EF4444);">NS</div>
+                  <div><div style="font-weight:600;font-size:14px;">Neha Singh</div><div style="font-size:12px;color:var(--text-muted);">neha.singh@hr.com</div></div>
+                </div>
+              </td>
+              <td style="font-size:13px;">Product Manager</td>
+              <td style="font-size:13px;">Nexus Product Labs</td>
+              <td><span class="tag">TalentBridge</span></td>
+              <td style="font-size:13px;color:var(--text-muted);">Apr 10, 2026</td>
+              <td><span class="badge badge-success badge-dot">Strong</span></td>
+              <td><span class="badge badge-navy badge-dot" style="background:rgba(124,58,237,0.08);color:#7C3AED;">Offer Sent</span></td>
+              <td style="text-align:right;"><button class="btn btn-ghost btn-xs">···</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--navy);"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#6366F1,#8B5CF6);">VK</div>
+                  <div><div style="font-weight:600;font-size:14px;">Vikram Kumar</div><div style="font-size:12px;color:var(--text-muted);">vikram.k@dev.io</div></div>
+                </div>
+              </td>
+              <td style="font-size:13px;">Senior Frontend Dev</td>
+              <td style="font-size:13px;">TechCorp India</td>
+              <td style="font-size:13px;color:var(--text-muted);">Direct</td>
+              <td style="font-size:13px;color:var(--text-muted);">Apr 8, 2026</td>
+              <td><span class="badge badge-neutral badge-dot">—</span></td>
+              <td><span class="badge badge-neutral badge-dot">Submitted</span></td>
+              <td style="text-align:right;"><button class="btn btn-ghost btn-xs">···</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;color:var(--text-muted);">Showing 5 of 48 entries</span>
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn" style="width:auto;padding:0 10px;">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Partner Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; width: 1440px; margin:0; }
+.auth-page { display: flex; width: 100%; min-height: 100vh; }
+.auth-left {
+  flex: 1; background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px; position: relative; overflow: hidden;
+}
+.auth-left::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.auth-left::after {
+  content: ''; position: absolute;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+}
+.auth-brand { text-align: center; margin-bottom: 40px; position: relative; z-index: 1; }
+.auth-headline { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 10px; position: relative; z-index: 1; text-align: center; }
+.auth-sub { font-size: 14px; color: rgba(255,255,255,0.55); text-align: center; line-height: 1.55; max-width: 320px; position: relative; z-index: 1; }
+.stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 40px; position: relative; z-index: 1; width: 100%; max-width: 380px; }
+.stat-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 12px; text-align: center; }
+.stat-value { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.stat-label { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+.auth-right {
+  width: 520px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; padding: 60px 52px;
+}
+.auth-form-wrap { width: 100%; max-width: 380px; }
+.auth-form-header { margin-bottom: 28px; }
+.auth-form-header h2 { font-size: 26px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; margin-bottom: 6px; }
+.auth-form-header p { font-size: 14px; color: var(--text-muted); }
+.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.btn-full { width: 100%; justify-content: center; padding: 13px; font-size: 14.5px; margin-top: 6px; }
+.auth-footer { margin-top: 22px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.auth-footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.auth-footer a:hover { text-decoration: underline; }
+.required-star { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- Left brand panel -->
+  <div class="auth-left">
+    <div class="auth-brand" style="position:relative;z-index:1;">
+      <img src="logo-2048x690.png" alt="DeUS ATS" style="height:52px;width:auto;filter:brightness(0) invert(1);opacity:0.95;display:block;margin:0 auto 10px;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);">TRANSFORMING DIGITAL WORLD</div>
+    </div>
+    <div class="auth-headline">Join our partner network</div>
+    <div class="auth-sub">Source top talent across 200+ verified job openings with AI-powered matching and real-time tracking.</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-value">48+</div><div class="stat-label">Active Partners</div></div>
+      <div class="stat-card"><div class="stat-value">6.2k</div><div class="stat-label">Placements</div></div>
+      <div class="stat-card"><div class="stat-value">33%</div><div class="stat-label">Avg Placement Rate</div></div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-form-header">
+        <h2>Partner Onboarding</h2>
+        <p>Let's get you set up — takes under 5 minutes.</p>
+      </div>
+
+      <div class="form-stack">
+        <div class="input-group">
+          <label class="label">Company Name <span class="required-star">*</span></label>
+          <input class="input" value="TalentBridge Consulting" placeholder="Your company name">
+        </div>
+        <div class="input-group">
+          <label class="label">Contact Person <span class="required-star">*</span></label>
+          <input class="input" value="Venkat Rao" placeholder="Primary contact name">
+        </div>
+        <div class="input-group">
+          <label class="label">Work Email <span class="required-star">*</span></label>
+          <input class="input" type="email" value="venkat@talentbridge.in" placeholder="you@company.com">
+        </div>
+        <div class="input-group">
+          <label class="label">Mobile Number <span class="required-star">*</span></label>
+          <input class="input" type="tel" value="+91 90001 11111" placeholder="+91 00000 00000">
+        </div>
+
+        <button class="btn btn-primary btn-full" style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+          Save &amp; Continue
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        Already invited by a client? <a href="#">Check your email</a> for the onboarding link.
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

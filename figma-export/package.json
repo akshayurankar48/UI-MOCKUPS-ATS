@@ -1,0 +1,13 @@
+{
+  "name": "deus-ats-figma-export",
+  "version": "1.0.0",
+  "description": "Screenshots DeUS ATS mockups and imports them into Figma",
+  "scripts": {
+    "screenshot": "node screenshot-all.js",
+    "serve": "node serve.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.6.0"
+  }
+}

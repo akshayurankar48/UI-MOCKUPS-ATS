@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Login Error State</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; margin:0; }
+.login-wrap { display:flex; min-height:100vh; }
+.brand-panel { width:520px; min-height:100vh; background:var(--navy); position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px; overflow:hidden; flex-shrink:0; }
+.brand-panel::before { content:''; position:absolute; top:-120px; right:-80px; width:360px; height:360px; border-radius:50%; background:rgba(79,70,229,0.12); }
+.brand-panel::after { content:''; position:absolute; bottom:-80px; left:-60px; width:280px; height:280px; border-radius:50%; background:rgba(249,115,22,0.08); }
+.form-panel { flex:1; background:var(--surface); display:flex; align-items:center; justify-content:center; padding:48px; }
+.form-box { width:100%; max-width:400px; }
+.error-banner { background:var(--error-bg); border:1.5px solid #FCA5A5; border-radius:var(--radius); padding:12px 14px; display:flex; align-items:flex-start; gap:10px; margin-bottom:20px; animation:shake 0.4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+.input-error { border-color: var(--error) !important; }
+.input-error:focus { border-color: var(--error) !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important; }
+</style>
+</head>
+<body>
+<div class="login-wrap">
+  <!-- Brand panel -->
+  <div class="brand-panel">
+    <div style="position:relative;z-index:1;text-align:center;">
+      <div style="margin-bottom:32px;">
+        <img src="logo-2048x690.png" alt="DeUS ATS" style="height:48px;width:auto;filter:brightness(0) invert(1);opacity:0.95;display:inline-block;">
+      </div>
+      <div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.3;">Your intelligent<br>hiring platform</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:280px;margin:0 auto;">AI-powered matching · Partner tracking · Real-time pipeline visibility</div>
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:48px;">
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px 10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:#fff;">2.4k</div><div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;">Placements</div></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px 10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:#fff;">98%</div><div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;">Match Rate</div></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px 10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:#fff;">14d</div><div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;">Avg Time-to-Hire</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form panel -->
+  <div class="form-panel">
+    <div class="form-box">
+      <div style="margin-bottom:28px;">
+        <h1 style="font-size:26px;font-weight:800;color:var(--text-primary);letter-spacing:-0.5px;margin-bottom:6px;">Welcome back</h1>
+        <p style="font-size:14px;color:var(--text-muted);">Sign in to your DeUS ATS account</p>
+      </div>
+
+      <!-- Error banner -->
+      <div class="error-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#DC2626;">Invalid email or password</div>
+          <div style="font-size:12px;color:#B91C1C;margin-top:2px;">Please check your credentials and try again. <a style="color:#DC2626;font-weight:600;cursor:pointer;text-decoration:underline;">Reset password?</a></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="input-group">
+          <label class="label">Email Address</label>
+          <input class="input" type="email" value="priya.sharma@company.com" placeholder="you@company.com">
+        </div>
+        <div class="input-group">
+          <label class="label" style="display:flex;justify-content:space-between;align-items:center;">
+            Password
+            <a style="font-size:12px;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;">Forgot password?</a>
+          </label>
+          <!-- Password field with error state -->
+          <div style="position:relative;">
+            <input class="input input-error" type="password" value="wrongpassword" placeholder="Your password" style="padding-right:44px;">
+            <button style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div style="font-size:12px;color:var(--error);margin-top:3px;display:flex;align-items:center;gap:4px;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Incorrect password
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+          <input type="checkbox" id="remember" style="accent-color:var(--navy);width:15px;height:15px;">
+          <label for="remember" style="font-size:13px;color:var(--text-secondary);cursor:pointer;">Remember me for 30 days</label>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:14px;">
+          Sign In
+        </button>
+      </div>
+
+      <div style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted);">
+        Don't have an account? <a style="color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;">Contact your admin</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

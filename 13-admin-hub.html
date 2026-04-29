@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Admin Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.health-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+.health-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; display:flex;align-items:center;gap:12px; }
+.health-icon { width:40px; height:40px; border-radius:var(--radius-sm); display:flex;align-items:center;justify-content:center; flex-shrink:0; }
+.health-label { font-size:12px; color:var(--text-muted); margin-bottom:2px; }
+.health-value { font-size:16px; font-weight:800; color:var(--text-primary); }
+.health-status { font-size:11px; font-weight:600; }
+.admin-grid { display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Admin Hub</span></div><div class="header-title">Admin Hub</div></div>
+    <div class="header-actions">
+      <span class="badge badge-success badge-dot" style="font-size:12px;">System Operational</span>
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Admin Hub</h1><p>System health, active users, and administrative controls. Admin access only.</p></div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>Refresh</button>
+      </div>
+    </div>
+
+    <!-- Health Strip -->
+    <div class="health-grid">
+      <div class="health-card">
+        <div class="health-icon" style="background:var(--success-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div><div class="health-label">API Server</div><div class="health-value">99.9%</div><div class="health-status" style="color:var(--success);">● Operational</div></div>
+      </div>
+      <div class="health-card">
+        <div class="health-icon" style="background:var(--success-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div><div class="health-label">Database</div><div class="health-value">Healthy</div><div class="health-status" style="color:var(--success);">● 48ms avg</div></div>
+      </div>
+      <div class="health-card">
+        <div class="health-icon" style="background:var(--warning-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div><div class="health-label">LLM Service (Ollama)</div><div class="health-value">High Load</div><div class="health-status" style="color:var(--warning);">● 78% CPU</div></div>
+      </div>
+      <div class="health-card">
+        <div class="health-icon" style="background:var(--success-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="health-label">Active Users</div><div class="health-value">7 / 20</div><div class="health-status" style="color:var(--success);">● Online now</div></div>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Left: User activity table -->
+      <div class="card">
+        <div class="card-header" style="padding-bottom:14px;">
+          <div><div class="card-title">Active Users</div><div class="card-subtitle">Currently logged in — last activity</div></div>
+          <button class="btn btn-ghost btn-sm">View All</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Role</th><th>Last Screen</th><th>Login Time</th><th>Status</th><th style="text-align:right;">Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;">AR</div><div><div style="font-weight:600;font-size:13px;">Arjun Rao</div><div style="font-size:12px;color:var(--text-muted);">arjun@deus.com</div></div></div></td>
+                <td><span class="badge badge-error">Admin</span></td>
+                <td style="font-size:12px;color:var(--text-secondary);">Admin Hub</td>
+                <td style="font-size:12px;color:var(--text-muted);">9:00 AM</td>
+                <td><span class="badge badge-success badge-dot">Online</span></td>
+                <td style="text-align:right;"><button class="btn btn-ghost btn-xs">—</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#3B82F6,#6366F1);">RK</div><div><div style="font-weight:600;font-size:13px;">Rekha Kumar</div><div style="font-size:12px;color:var(--text-muted);">rekha@deus.com</div></div></div></td>
+                <td><span class="badge badge-navy">HR Manager</span></td>
+                <td style="font-size:12px;color:var(--text-secondary);">Candidate List</td>
+                <td style="font-size:12px;color:var(--text-muted);">9:15 AM</td>
+                <td><span class="badge badge-success badge-dot">Online</span></td>
+                <td style="text-align:right;"><button class="btn btn-ghost btn-xs" style="color:var(--error);">Logout</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#6366F1,#EA580C);">PS</div><div><div style="font-weight:600;font-size:13px;">Pradeep Singh</div><div style="font-size:12px;color:var(--text-muted);">pradeep@deus.com</div></div></div></td>
+                <td><span class="badge badge-info">Recruiter</span></td>
+                <td style="font-size:12px;color:var(--text-secondary);">JD Management</td>
+                <td style="font-size:12px;color:var(--text-muted);">10:02 AM</td>
+                <td><span class="badge badge-success badge-dot">Online</span></td>
+                <td style="text-align:right;"><button class="btn btn-ghost btn-xs" style="color:var(--error);">Logout</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#10B981,#059669);">NP</div><div><div style="font-weight:600;font-size:13px;">Nandita Pillai</div><div style="font-size:12px;color:var(--text-muted);">nandita@deus.com</div></div></div></td>
+                <td><span class="badge badge-info">Recruiter</span></td>
+                <td style="font-size:12px;color:var(--text-secondary);">Trackers</td>
+                <td style="font-size:12px;color:var(--text-muted);">10:30 AM</td>
+                <td><span class="badge badge-warning badge-dot">Idle</span></td>
+                <td style="text-align:right;"><button class="btn btn-ghost btn-xs" style="color:var(--error);">Logout</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: System metrics -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">System Metrics</div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-secondary);">CPU Usage</span><span style="font-size:12px;font-weight:700;color:var(--warning);">78%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:78%;background:var(--warning);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-secondary);">Memory</span><span style="font-size:12px;font-weight:700;color:var(--success);">45%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-secondary);">Disk Usage</span><span style="font-size:12px;font-weight:700;color:var(--info);">32%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:32%;background:var(--info);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-secondary);">API Response Time</span><span style="font-size:12px;font-weight:700;color:var(--success);">48ms</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:15%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Quick Actions</div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>Restart LLM Service</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Download System Logs</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Clear Session Cache</button>
+            <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px;color:var(--error);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Force Logout All Users</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; width: 1440px; }
+.auth-page { display: flex; width: 100%; min-height: 100vh; }
+.auth-left {
+  flex: 1; background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px; position: relative; overflow: hidden;
+}
+.auth-left::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.auth-left::after {
+  content: ''; position: absolute;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+}
+.auth-brand { text-align: center; margin-bottom: 52px; position: relative; z-index: 1; }
+.auth-brand-logo {
+  font-size: 42px; font-weight: 900; color: #fff;
+  letter-spacing: -2px; margin-bottom: 8px;
+}
+.auth-brand-logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.auth-brand-tagline { color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+.auth-feature { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; max-width: 380px; }
+.auth-feature-item { display: flex; align-items: flex-start; gap: 14px; }
+.auth-feature-icon {
+  width: 44px; height: 44px; border-radius: var(--radius);
+  background: rgba(99,102,241,0.25); border: 1px solid rgba(99,102,241,0.4);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.08);
+}
+.auth-feature-text h4 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.auth-feature-text p { color: rgba(255,255,255,0.72); font-size: 12px; line-height: 1.55; }
+
+.auth-right {
+  width: 520px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; padding: 60px 52px;
+}
+.auth-form-wrap { width: 100%; max-width: 380px; }
+.auth-form-header { margin-bottom: 32px; }
+.auth-form-header h2 { font-size: 26px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; margin-bottom: 6px; }
+.auth-form-header p { font-size: 14px; color: var(--text-muted); }
+.form-stack { display: flex; flex-direction: column; gap: 16px; }
+.input-lg { padding: 12px 14px; font-size: 14px; }
+.input-lg-icon-wrap .input-lg { padding-left: 42px; }
+.forgot-link { display: block; text-align: right; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; margin-top: -8px; }
+.forgot-link:hover { text-decoration: underline; }
+.btn-full { width: 100%; justify-content: center; padding: 13px; font-size: 14.5px; border-radius: var(--radius-sm); }
+.divider-text { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 12px; margin: 4px 0; }
+.divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.auth-footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.auth-footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.auth-footer a:hover { text-decoration: underline; }
+
+.checkbox-row { display: flex; align-items: center; gap: 8px; }
+.checkbox-row input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--navy); cursor: pointer; }
+.checkbox-row label { font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="auth-page">
+  <!-- Left brand panel -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <img src="logo-2048x690.png" alt="DeUS ATS" style="height:56px;width:auto;filter:brightness(0) invert(1);opacity:0.95;display:block;margin:0 auto 8px;">
+    </div>
+    <div class="auth-feature">
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="auth-feature-text">
+          <h4>AI-Powered Resume Matching</h4>
+          <p>Instantly score and rank candidates against your job descriptions using LLM analysis.</p>
+        </div>
+      </div>
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="auth-feature-text">
+          <h4>End-to-End Pipeline Tracking</h4>
+          <p>Manage candidates from sourcing through offer stage with full audit trail.</p>
+        </div>
+      </div>
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="auth-feature-text">
+          <h4>Customer & Partner CRM</h4>
+          <p>Unified view of clients, recruitment partners, and all active engagements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-form-header">
+        <h2>Welcome back</h2>
+        <p>Sign in to your DeUS ATS account to continue</p>
+      </div>
+
+      <form class="form-stack">
+        <div class="input-group">
+          <label class="label">Email address</label>
+          <div class="input-icon-wrap input-lg-icon-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" class="input input-lg" placeholder="you@company.com" value="admin@deus.com">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="label">Password</label>
+          <div class="input-icon-wrap input-lg-icon-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" class="input input-lg" placeholder="Enter your password" value="••••••••••">
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:-4px;">
+          <div class="checkbox-row">
+            <input type="checkbox" id="remember" checked>
+            <label for="remember">Keep me signed in</label>
+          </div>
+          <a href="#" class="forgot-link" style="margin-top:0">Forgot password?</a>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" style="margin-top:4px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign in to DeUS ATS
+        </button>
+      </form>
+
+      <div class="auth-footer" style="margin-top:28px;">
+        Don't have an account? <a href="#">Request access</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

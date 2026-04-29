@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Close JD Confirmation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.bg-dim { position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:100; backdrop-filter:blur(6px); }
+.modal { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:200;
+  background:var(--surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg);
+  width:460px; display:flex; flex-direction:column; overflow:hidden; }
+.modal-body { padding:32px 28px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; }
+.modal-footer { padding:16px 28px 24px; display:flex; justify-content:center; gap:12px; }
+.warning-icon { width:64px; height:64px; border-radius:50%; background:var(--warning-bg); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.item-highlight { background:var(--surface-2); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:8px 16px; font-size:14px; font-weight:700; color:var(--text-primary); }
+.consequence-list { width:100%; text-align:left; }
+.consequence-item { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); }
+.consequence-item:last-child { border-bottom:none; }
+.c-icon { width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+</style>
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+
+<div style="position:fixed;inset:0;background:var(--bg);z-index:0;">
+  <div style="position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--navy);z-index:1;"></div>
+  <div style="position:fixed;left:240px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid var(--border);z-index:1;display:flex;align-items:center;padding:0 28px;">
+    <div style="font-size:17px;font-weight:700;">JD Detail</div>
+  </div>
+  <div style="position:fixed;left:240px;right:0;top:64px;bottom:0;padding:28px;z-index:1;opacity:0.3;">
+    <div style="height:400px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+  </div>
+</div>
+
+<div class="bg-dim"></div>
+
+<div class="modal">
+  <div class="modal-body">
+    <div class="warning-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="9" y2="9"/><line x1="15" y1="9" x2="15" y2="9"/><path d="M9 13a3 3 0 0 0 6 0"/></svg>
+    </div>
+
+    <div>
+      <div style="font-size:18px;font-weight:800;color:var(--text-primary);letter-spacing:-0.3px;margin-bottom:6px;">Close this Job Description?</div>
+      <div style="font-size:14px;color:var(--text-secondary);">You are about to close:</div>
+    </div>
+
+    <div class="item-highlight">Senior Frontend Developer — TechCorp India Pvt Ltd</div>
+
+    <div style="font-size:13px;color:var(--text-secondary);text-align:left;width:100%;">Closing this JD will have the following effects:</div>
+
+    <div class="consequence-list">
+      <div class="consequence-item">
+        <div class="c-icon" style="background:var(--warning-bg);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">No new CVs can be uploaded</div>
+          <div style="font-size:12px;color:var(--text-muted);">This JD will no longer accept new candidate applications</div>
+        </div>
+      </div>
+      <div class="consequence-item">
+        <div class="c-icon" style="background:var(--info-bg);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Existing 12 candidates remain accessible</div>
+          <div style="font-size:12px;color:var(--text-muted);">Current pipeline data and scores are preserved and viewable</div>
+        </div>
+      </div>
+      <div class="consequence-item">
+        <div class="c-icon" style="background:var(--success-bg);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Status changes to "Closed"</div>
+          <div style="font-size:12px;color:var(--text-muted);">Appears in closed JD reports; can be reopened anytime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-ghost" style="min-width:100px;">Cancel</button>
+    <button class="btn" style="background:var(--warning);color:#fff;box-shadow:0 2px 8px rgba(245,158,11,0.35);min-width:130px;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+      Close JD
+    </button>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

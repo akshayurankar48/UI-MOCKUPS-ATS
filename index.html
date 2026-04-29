@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Design Preview Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; background:var(--bg); padding:48px; }
+.hub-header { text-align:center; margin-bottom:48px; }
+.hub-logo { font-size:36px; font-weight:900; color:var(--navy); letter-spacing:-1px; margin-bottom:8px; }
+.hub-logo span { background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hub-tagline { font-size:13px; color:var(--text-muted); letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+.hub-subtitle { font-size:16px; color:var(--text-secondary); margin-top:12px; }
+.section-title { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin:32px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--border); }
+.screen-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:8px; }
+.screen-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; transition:all .2s; text-decoration:none; display:block; }
+.screen-card:hover { box-shadow:var(--shadow-md); border-color:var(--border-strong); transform:translateY(-3px); }
+.screen-thumb { height:120px; display:flex; align-items:center; justify-content:center; font-size:32px; position:relative; }
+.screen-thumb::after { content:''; position:absolute; inset:0; }
+.screen-body { padding:12px 14px; border-top:1px solid var(--border); }
+.screen-num { font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.screen-name { font-size:14px; font-weight:700; color:var(--text-primary); margin-bottom:2px; }
+.screen-desc { font-size:12px; color:var(--text-muted); }
+
+.design-tokens { background:var(--navy); border-radius:var(--radius-lg); padding:28px 32px; margin-bottom:32px; }
+.token-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:10px; margin-top:16px; }
+.token-swatch { border-radius:var(--radius-sm); overflow:hidden; }
+.token-color { height:44px; }
+.token-label { font-size:10.5px; font-weight:600; color:rgba(255,255,255,0.6); padding:5px 0 0; }
+.token-hex { font-size:10px; color:rgba(255,255,255,0.35); font-family:monospace; }
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="hub-header">
+    <img src="logo-2048x690.png" alt="DeUS ATS" style="height:52px;width:auto;display:inline-block;margin-bottom:16px;opacity:0.9;">
+    <div class="hub-tagline">Transforming Digital World</div>
+    <div class="hub-subtitle">UI/UX Design System Preview — 51 Screens, Modals & States</div>
+  </div>
+
+  <!-- Design Tokens -->
+  <div class="design-tokens">
+    <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1.5px;text-transform:uppercase;">Design System — Color Palette</div>
+    <div class="token-grid">
+      <div class="token-swatch"><div class="token-color" style="background:#1B2B4B;"></div><div class="token-label">Navy</div><div class="token-hex">#1B2B4B</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#243a63;"></div><div class="token-label">Navy Light</div><div class="token-hex">#243A63</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:linear-gradient(135deg,#4F46E5,#6366F1);"></div><div class="token-label">Gradient</div><div class="token-hex">Red→Orange</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#4F46E5;"></div><div class="token-label">Red</div><div class="token-hex">#4F46E5</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#6366F1;"></div><div class="token-label">Orange</div><div class="token-hex">#6366F1</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#10B981;"></div><div class="token-label">Success</div><div class="token-hex">#10B981</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#F59E0B;"></div><div class="token-label">Warning</div><div class="token-hex">#F59E0B</div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#3B82F6;"></div><div class="token-label">Info</div><div class="token-hex">#3B82F6</div></div>
+    </div>
+  </div>
+
+  <!-- Auth Screens -->
+  <div class="section-title">Authentication</div>
+  <div class="screen-grid">
+    <a href="01-login.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#1B2B4B 50%,#F8FAFC 50%);">🔐</div>
+      <div class="screen-body"><div class="screen-num">Screen 01</div><div class="screen-name">Login</div><div class="screen-desc">Two-panel sign in with brand hero</div></div>
+    </a>
+    <a href="02-signup.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#1B2B4B 50%,#F8FAFC 50%);">📝</div>
+      <div class="screen-body"><div class="screen-num">Screen 02</div><div class="screen-name">Sign Up</div><div class="screen-desc">Registration with stats panel</div></div>
+    </a>
+    <a href="03-forgot-password.html" class="screen-card">
+      <div class="screen-thumb" style="background:var(--bg);">🔑</div>
+      <div class="screen-body"><div class="screen-num">Screen 03</div><div class="screen-name">Forgot Password</div><div class="screen-desc">Reset flow + success state</div></div>
+    </a>
+    <div class="screen-card" style="opacity:0.35;pointer-events:none;">
+      <div class="screen-thumb" style="background:var(--bg);">—</div>
+      <div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div><div class="screen-desc">—</div></div>
+    </div>
+  </div>
+
+  <!-- Core Screens -->
+  <div class="section-title">Core Application</div>
+  <div class="screen-grid">
+    <a href="04-dashboard.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,var(--navy),#243a63);">📊</div>
+      <div class="screen-body"><div class="screen-num">Screen 04</div><div class="screen-name">Dashboard</div><div class="screen-desc">KPIs, charts, pipeline, activity</div></div>
+    </a>
+    <a href="05-jd-management.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">📄</div>
+      <div class="screen-body"><div class="screen-num">Screen 05</div><div class="screen-name">JD Management</div><div class="screen-desc">Card grid with status + create modal</div></div>
+    </a>
+    <a href="15-jd-detail.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,var(--navy),#243a63);">🔍</div>
+      <div class="screen-body"><div class="screen-num">Screen 15</div><div class="screen-name">JD Detail View</div><div class="screen-desc">Full JD + matched CVs + actions</div></div>
+    </a>
+    <a href="06-candidate-list.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">👥</div>
+      <div class="screen-body"><div class="screen-num">Screen 06</div><div class="screen-name">Candidates</div><div class="screen-desc">Full table with scores & pipeline stage</div></div>
+    </a>
+    <a href="16-candidate-detail.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#1B2B4B,#243a63);">🧑‍💼</div>
+      <div class="screen-body"><div class="screen-num">Screen 16</div><div class="screen-name">Candidate Detail</div><div class="screen-desc">Profile, pipeline stage, notes, timeline</div></div>
+    </a>
+  </div>
+
+  <!-- Resources -->
+  <div class="section-title">Resources</div>
+  <div class="screen-grid">
+    <a href="07-templates.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">🗂️</div>
+      <div class="screen-body"><div class="screen-num">Screen 07</div><div class="screen-name">Templates (Grid)</div><div class="screen-desc">Card grid with preview thumbnails</div></div>
+    </a>
+    <a href="08-template-list.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">📋</div>
+      <div class="screen-body"><div class="screen-num">Screen 08</div><div class="screen-name">Template List</div><div class="screen-desc">Table view with bulk actions</div></div>
+    </a>
+    <a href="09-customers.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">🏢</div>
+      <div class="screen-body"><div class="screen-num">Screen 09</div><div class="screen-name">Customers CRM</div><div class="screen-desc">Split panel: list + hierarchical detail</div></div>
+    </a>
+    <a href="10-partners.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">🤝</div>
+      <div class="screen-body"><div class="screen-num">Screen 10</div><div class="screen-name">Partners</div><div class="screen-desc">Recruitment partner CRM with JD mapping</div></div>
+    </a>
+  </div>
+
+  <!-- Admin -->
+  <div class="section-title">Administration</div>
+  <div class="screen-grid">
+    <a href="11-trackers.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);">📈</div>
+      <div class="screen-body"><div class="screen-num">Screen 11</div><div class="screen-name">Trackers</div><div class="screen-desc">Offer & profile tracking with lifecycle</div></div>
+    </a>
+    <a href="12-master-data.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">🗄️</div>
+      <div class="screen-body"><div class="screen-num">Screen 12</div><div class="screen-name">Master Data</div><div class="screen-desc">10-tab reference data management</div></div>
+    </a>
+    <a href="13-admin-hub.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,var(--navy),#243a63);">🛡️</div>
+      <div class="screen-body"><div class="screen-num">Screen 13</div><div class="screen-name">Admin Hub</div><div class="screen-desc">System health, active users, controls</div></div>
+    </a>
+    <a href="14-user-management.html" class="screen-card">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#FEF2F2,#FEE2E2);">👤</div>
+      <div class="screen-body"><div class="screen-num">Screen 14</div><div class="screen-name">User Management</div><div class="screen-desc">Roles, invites, status management</div></div>
+    </a>
+  </div>
+
+  <!-- Modals -->
+  <div class="section-title">Modals (19 interactive states)</div>
+  <div class="screen-grid">
+    <a href="modal-01-create-jd.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">📝</div><div class="screen-body"><div class="screen-num">Modal 01</div><div class="screen-name">Create JD</div><div class="screen-desc">3-step wizard with fields, skills, upload</div></div></a>
+    <a href="modal-02-upload-jd.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">📤</div><div class="screen-body"><div class="screen-num">Modal 02</div><div class="screen-name">Upload JD</div><div class="screen-desc">PDF/DOCX upload + AI extraction progress</div></div></a>
+    <a href="modal-03-upload-cv.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">📎</div><div class="screen-body"><div class="screen-num">Modal 03</div><div class="screen-name">Upload Resume</div><div class="screen-desc">Link to JD + candidate info + AI score</div></div></a>
+    <a href="modal-04-candidate-detail.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">👤</div><div class="screen-body"><div class="screen-num">Modal 04</div><div class="screen-name">Candidate Detail</div><div class="screen-desc">Side drawer: profile, pipeline, notes, timeline</div></div></a>
+  </div>
+  <div class="screen-grid">
+    <a href="modal-05-edit-candidate.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">✏️</div><div class="screen-body"><div class="screen-num">Modal 05</div><div class="screen-name">Edit Candidate</div><div class="screen-desc">Full edit form with CTC, stage, source</div></div></a>
+    <a href="modal-06-add-company.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);">🏢</div><div class="screen-body"><div class="screen-num">Modal 06</div><div class="screen-name">Add Company</div><div class="screen-desc">Customer registration with industry, location</div></div></a>
+    <a href="modal-07-add-office.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">🏗️</div><div class="screen-body"><div class="screen-num">Modal 07</div><div class="screen-name">Add Office</div><div class="screen-desc">Office address under a company</div></div></a>
+    <a href="modal-08-add-contact.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">📞</div><div class="screen-body"><div class="screen-num">Modal 08</div><div class="screen-name">Add Contact</div><div class="screen-desc">Contact person for office with primary toggle</div></div></a>
+  </div>
+  <div class="screen-grid">
+    <a href="modal-09-add-partner.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">🤝</div><div class="screen-body"><div class="screen-num">Modal 09</div><div class="screen-name">Add Partner</div><div class="screen-desc">Partner type cards, commission, terms</div></div></a>
+    <a href="modal-10-invite-user.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">✉️</div><div class="screen-body"><div class="screen-num">Modal 10</div><div class="screen-name">Invite User</div><div class="screen-desc">Email + role selection cards + message</div></div></a>
+    <a href="modal-11-edit-role.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);">🔐</div><div class="screen-body"><div class="screen-num">Modal 11</div><div class="screen-name">Edit User Role</div><div class="screen-desc">User card + role radio options</div></div></a>
+    <a href="modal-12-create-template.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">📋</div><div class="screen-body"><div class="screen-num">Modal 12</div><div class="screen-name">Create Template</div><div class="screen-desc">Name, type, file upload, publish toggle</div></div></a>
+  </div>
+  <div class="screen-grid">
+    <a href="modal-13-add-tracker.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">📈</div><div class="screen-body"><div class="screen-num">Modal 13</div><div class="screen-name">Add Tracker Entry</div><div class="screen-desc">Candidate + JD + offer + stage</div></div></a>
+    <a href="modal-14-map-partners.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">🗺️</div><div class="screen-body"><div class="screen-num">Modal 14</div><div class="screen-name">Map Partners to JD</div><div class="screen-desc">Searchable partner checklist with status</div></div></a>
+    <a href="modal-15-delete-confirm.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FEF2F2,#FEE2E2);">🗑️</div><div class="screen-body"><div class="screen-num">Modal 15</div><div class="screen-name">Delete Confirmation</div><div class="screen-desc">Danger pattern with consequences listed</div></div></a>
+    <a href="modal-16-close-jd-confirm.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);">⚠️</div><div class="screen-body"><div class="screen-num">Modal 16</div><div class="screen-name">Close JD Confirm</div><div class="screen-desc">Warning with impact list, reversible</div></div></a>
+  </div>
+  <div class="screen-grid">
+    <a href="modal-17-template-preview.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">🔍</div><div class="screen-body"><div class="screen-num">Modal 17</div><div class="screen-name">Template Preview</div><div class="screen-desc">A4 document preview with variable highlights</div></div></a>
+    <a href="modal-18-manage-company.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#EEF2FF,#E0E7FF);">🛠️</div><div class="screen-body"><div class="screen-num">Modal 18</div><div class="screen-name">Manage Company</div><div class="screen-desc">Governed client edit flow with details, offices, contacts</div></div></a>
+    <a href="modal-19-manage-partner.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">🧭</div><div class="screen-body"><div class="screen-num">Modal 19</div><div class="screen-name">Manage Partner</div><div class="screen-desc">Controlled partner edit flow with linked records overview</div></div></a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Dropdowns & Panels -->
+  <div class="section-title">Dropdowns & Panels</div>
+  <div class="screen-grid">
+    <a href="dropdown-01-notifications.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,var(--navy),#243a63);">🔔</div><div class="screen-body"><div class="screen-num">Dropdown 01</div><div class="screen-name">Notifications Panel</div><div class="screen-desc">Bell panel with unread dots, mark-all-read</div></div></a>
+    <a href="dropdown-02-profile-menu.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">👤</div><div class="screen-body"><div class="screen-num">Dropdown 02</div><div class="screen-name">Profile Menu</div><div class="screen-desc">Avatar dropdown with role, settings, sign-out</div></div></a>
+    <a href="dropdown-03-more-actions.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">⋯</div><div class="screen-body"><div class="screen-num">Dropdown 03</div><div class="screen-name">Row Actions Menu</div><div class="screen-desc">⋯ menu with stage submenu open</div></div></a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Tab States -->
+  <div class="section-title">Tab States</div>
+  <div class="screen-grid">
+    <a href="trackers-profile-tab.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);">📊</div><div class="screen-body"><div class="screen-num">Tab State</div><div class="screen-name">Trackers: Profile Tracking</div><div class="screen-desc">Profile submission table with feedback & stage</div></div></a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Empty States -->
+  <div class="section-title">Empty States</div>
+  <div class="screen-grid">
+    <a href="empty-01-jd.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);">📭</div><div class="screen-body"><div class="screen-num">Empty 01</div><div class="screen-name">JD Management Empty</div><div class="screen-desc">No JDs yet + feature explainer tips</div></div></a>
+    <a href="empty-02-candidates.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">🔍</div><div class="screen-body"><div class="screen-num">Empty 02</div><div class="screen-name">Candidates No Results</div><div class="screen-desc">Filter mismatch empty state + active chips</div></div></a>
+    <a href="empty-03-templates.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);">📋</div><div class="screen-body"><div class="screen-num">Empty 03</div><div class="screen-name">Templates Empty</div><div class="screen-desc">No templates yet + type cards</div></div></a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Auth States & Global Feedback -->
+  <div class="section-title">Auth States & Global Feedback</div>
+  <div class="screen-grid">
+    <a href="login-error.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#FEF2F2,#FEE2E2);">🔒</div><div class="screen-body"><div class="screen-num">Auth State</div><div class="screen-name">Login Error</div><div class="screen-desc">Wrong credentials — red banner + shake animation</div></div></a>
+    <a href="toast-notifications.html" class="screen-card"><div class="screen-thumb" style="background:linear-gradient(135deg,#F0FDF4,#FEF2F2);">🔔</div><div class="screen-body"><div class="screen-num">Global UI</div><div class="screen-name">Toast Notifications</div><div class="screen-desc">All 4 variants: Success, Warning, Error, Info</div></div></a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Partner Onboarding -->
+  <div class="section-title">Partner Onboarding</div>
+  <div class="screen-grid">
+    <a class="screen-card" href="partner-onboarding-start.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#1B2B4B,#243a63);">🤝</div>
+      <div class="screen-body"><div class="screen-num">PO · 01</div><div class="screen-name">Onboarding Start</div><div class="screen-desc">Entry form — company name, contact, email, mobile</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-otp.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#4F46E5,#6366F1);">🔐</div>
+      <div class="screen-body"><div class="screen-num">PO · 02</div><div class="screen-name">OTP Verification</div><div class="screen-desc">6-digit code verification via email &amp; mobile</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-step1.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);">🏢</div>
+      <div class="screen-body"><div class="screen-num">PO · 03</div><div class="screen-name">Step 1 — Basic Info</div><div class="screen-desc">Company profile, type, size, online presence</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-step2.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#0EA5E9,#6366F1);">📋</div>
+      <div class="screen-body"><div class="screen-num">PO · 04</div><div class="screen-name">Step 2 — KYC</div><div class="screen-desc">GST, PAN, incorporation cert, signatory details</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-step3.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#10B981,#6366F1);">🎯</div>
+      <div class="screen-body"><div class="screen-num">PO · 05</div><div class="screen-name">Step 3 — Specialization</div><div class="screen-desc">Tech domains, geography, skills, hiring models</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-step4.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">📝</div>
+      <div class="screen-body"><div class="screen-num">PO · 06</div><div class="screen-name">Step 4 — Contracting</div><div class="screen-desc">Commission terms, agreement, full review &amp; submit</div></div>
+    </a>
+    <a class="screen-card" href="partner-onboarding-complete.html">
+      <div class="screen-thumb" style="background:linear-gradient(135deg,#10B981,#059669);">✅</div>
+      <div class="screen-body"><div class="screen-num">PO · 07</div><div class="screen-name">Completion</div><div class="screen-desc">Success screen with KYC status &amp; dashboard redirect</div></div>
+    </a>
+    <div class="screen-card" style="opacity:0.2;pointer-events:none;"><div class="screen-thumb" style="background:var(--bg);">—</div><div class="screen-body"><div class="screen-num">—</div><div class="screen-name">—</div></div></div>
+  </div>
+
+  <!-- Instructions -->
+  <div style="margin-top:40px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;">
+    <div style="font-size:14px;font-weight:800;color:var(--text-primary);margin-bottom:12px;">📌 How to import into Figma</div>
+    <ol style="font-size:13px;color:var(--text-secondary);line-height:2;padding-left:20px;">
+      <li>In Figma, open your file <strong>t7CKP7nMUmQwEyN1zLiZeC</strong></li>
+      <li>Install the free <strong>"HTML to Figma"</strong> plugin by Builder.io → Figma Community</li>
+      <li>Run the plugin → paste <code style="background:var(--surface-2);padding:2px 6px;border-radius:4px;font-family:monospace;">http://localhost:3333/&lt;screen-name&gt;.html</code></li>
+      <li>Click <strong>Import</strong> — a new frame appears on your canvas</li>
+      <li>Repeat for each of the 51 screens listed above</li>
+    </ol>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-muted);">Server is running at <code style="background:var(--surface-2);padding:2px 6px;border-radius:4px;font-family:monospace;">http://localhost:3333</code> — keep it running while importing.</div>
+  </div>
+</body>
+</html>

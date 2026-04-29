@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Candidate Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.detail-layout { display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
+.detail-sidebar { display:flex; flex-direction:column; gap:14px; position:sticky; top:24px; }
+
+/* Hero */
+.cand-hero { background:linear-gradient(135deg,#1B2B4B 0%,#243a63 100%); border-radius:var(--radius-lg); padding:28px 32px; margin-bottom:22px; color:#fff; position:relative; overflow:hidden; }
+.cand-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:240px; height:240px; border-radius:50%; background:rgba(16,185,129,0.12); }
+.cand-hero::after  { content:''; position:absolute; bottom:-80px; left:30%; width:280px; height:280px; border-radius:50%; background:rgba(99,102,241,0.08); }
+.cand-hero-inner { position:relative; z-index:1; }
+
+/* Pipeline steps */
+.pipeline { display:flex; align-items:center; gap:0; margin-top:16px; }
+.pip-step { display:flex; align-items:center; gap:6px; }
+.pip-dot { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+.pip-dot.done  { background:rgba(16,185,129,.3); border:2px solid #10B981; color:#6EE7B7; }
+.pip-dot.active{ background:rgba(99,102,241,.3); border:2px solid #6366F1; color:#A5B4FC; }
+.pip-dot.future{ background:rgba(255,255,255,.06); border:2px solid rgba(255,255,255,.2); color:rgba(255,255,255,.35); }
+.pip-label { font-size:11px; font-weight:600; }
+.pip-label.done  { color:#6EE7B7; }
+.pip-label.active{ color:#A5B4FC; }
+.pip-label.future{ color:rgba(255,255,255,.35); }
+.pip-connector { width:32px; height:2px; flex-shrink:0; margin:0 2px; }
+.pip-connector.done  { background:#10B981; }
+.pip-connector.future{ background:rgba(255,255,255,.12); }
+
+/* Tabs */
+.detail-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:18px; }
+.detail-tab { padding:10px 18px; font-size:13px; font-weight:600; color:var(--text-muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all .15s; background:none; border-top:none; border-left:none; border-right:none; }
+.detail-tab:hover { color:var(--text-primary); background:var(--surface-hover); border-radius:6px 6px 0 0; }
+.detail-tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Section blocks */
+.section-block { margin-bottom:22px; }
+.section-block:last-child { margin-bottom:0; }
+.section-heading { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--text-muted); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+.body-text { font-size:14px; color:var(--text-secondary); line-height:1.75; }
+
+/* Skills */
+.skill-tag { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:4px 11px; font-size:12px; font-weight:600; margin:3px; }
+.skill-primary { background:rgba(99,102,241,.1); border:1.5px solid rgba(99,102,241,.2); color:#6366F1; }
+.skill-secondary { background:rgba(16,185,129,.08); border:1.5px solid rgba(16,185,129,.2); color:#10B981; }
+.skill-neutral { background:var(--surface-2); border:1.5px solid var(--border); color:var(--text-muted); }
+
+/* Work experience / education timeline */
+.exp-list { display:flex; flex-direction:column; gap:12px; }
+.exp-card { background:var(--surface-2); border-radius:var(--radius); padding:14px 16px; border:1px solid var(--border); display:flex; gap:14px; }
+.exp-logo { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff; flex-shrink:0; }
+.exp-role { font-size:14px; font-weight:700; color:var(--text-primary); }
+.exp-company { font-size:13px; color:var(--text-secondary); margin-top:2px; }
+.exp-dates { font-size:11px; color:var(--text-muted); margin-top:4px; }
+.exp-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; margin-top:6px; }
+
+/* Application table score bar */
+.score-bar-wrap { display:flex; align-items:center; gap:8px; }
+.score-num { font-size:13px; font-weight:700; width:32px; }
+.score-num.high { color:var(--success); }
+.score-num.mid  { color:#F59E0B; }
+.score-num.low  { color:var(--error); }
+
+/* Document card */
+.doc-card { background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; display:flex; align-items:center; gap:14px; }
+.doc-icon { width:40px; height:40px; border-radius:8px; background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.doc-name { font-size:14px; font-weight:600; color:var(--text-primary); }
+.doc-meta { font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+/* Notes */
+.notes-textarea { width:100%; min-height:90px; background:var(--surface-2); border:1.5px solid var(--border); border-radius:var(--radius); padding:10px 12px; font-size:13px; color:var(--text-primary); font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; }
+.notes-textarea:focus { border-color:var(--red); }
+
+/* Activity timeline */
+.timeline { display:flex; flex-direction:column; gap:0; }
+.tl-item { display:flex; gap:14px; padding:12px 0; position:relative; }
+.tl-item:not(:last-child)::after { content:''; position:absolute; left:15px; top:36px; bottom:0; width:2px; background:var(--border); }
+.tl-dot { width:32px; height:32px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.tl-body { flex:1; }
+.tl-text { font-size:13px; color:var(--text-primary); line-height:1.5; }
+.tl-text strong { font-weight:600; }
+.tl-meta { font-size:11px; color:var(--text-muted); margin-top:3px; }
+
+/* Sidebar */
+.stat-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); }
+.stat-row:last-child { border-bottom:none; padding-bottom:0; }
+.stat-label { font-size:13px; color:var(--text-secondary); }
+.stat-val { font-size:15px; font-weight:800; color:var(--text-primary); }
+.meta-row { margin-bottom:12px; }
+.meta-row:last-child { margin-bottom:0; }
+.meta-key { font-size:11px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.meta-val { font-size:14px; font-weight:600; color:var(--text-primary); }
+
+/* Match ring */
+.match-ring-wrap { display:flex; flex-direction:column; align-items:center; padding:16px 0 12px; }
+.match-ring-label { font-size:13px; color:var(--text-secondary); margin-top:8px; text-align:center; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item active" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="header-breadcrumb"><a href="06-candidate-list.html" style="color:inherit;text-decoration:none;">Candidates</a><span class="sep">/</span><span class="current">Arjun Mehta</span></div>
+      <div class="header-title">Candidate Profile</div>
+    </div>
+    <div class="header-actions">
+      <a href="06-candidate-list.html" class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back to Candidates</a>
+      <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Download Resume</button>
+      <button class="btn btn-primary btn-sm" onclick="location.href='modal-03-upload-cv.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Move Stage</button>
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Hero Banner -->
+    <div class="cand-hero">
+      <div class="cand-hero-inner">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;">
+
+          <!-- Left: avatar + info -->
+          <div style="display:flex;gap:20px;align-items:flex-start;flex:1;">
+            <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,.2);">AM</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <h1 style="font-size:26px;font-weight:900;letter-spacing:-.5px;color:#fff;margin:0;">Arjun Mehta</h1>
+                <span class="badge badge-info badge-dot" style="background:rgba(99,102,241,.25);border:1px solid rgba(99,102,241,.5);color:#A5B4FC;">Interview</span>
+              </div>
+              <div style="font-size:14px;color:rgba(255,255,255,.75);font-weight:500;margin-bottom:8px;">Senior Software Engineer · 6 Years Experience</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:rgba(255,255,255,.6);flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span>
+                <span style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>arjun.mehta@email.com</span>
+                <span style="display:flex;align-items:center;gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.38 5.38l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 98765 43210</span>
+              </div>
+
+              <!-- Pipeline -->
+              <div class="pipeline" style="margin-top:16px;">
+                <div class="pip-step">
+                  <div class="pip-dot done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="pip-label done">Applied</span>
+                </div>
+                <div class="pip-connector done"></div>
+                <div class="pip-step">
+                  <div class="pip-dot done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="pip-label done">Screened</span>
+                </div>
+                <div class="pip-connector done"></div>
+                <div class="pip-step">
+                  <div class="pip-dot active">3</div>
+                  <span class="pip-label active">Interview</span>
+                </div>
+                <div class="pip-connector future"></div>
+                <div class="pip-step">
+                  <div class="pip-dot future">4</div>
+                  <span class="pip-label future">Offer</span>
+                </div>
+                <div class="pip-connector future"></div>
+                <div class="pip-step">
+                  <div class="pip-dot future">5</div>
+                  <span class="pip-label future">Hired</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: action buttons -->
+          <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;align-items:flex-end;">
+            <button class="btn btn-primary btn-sm" style="min-width:140px;">Move to Next Stage</button>
+            <button class="btn btn-ghost btn-sm" style="min-width:140px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.85);">Schedule Interview</button>
+            <button class="btn btn-ghost btn-sm" style="min-width:140px;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5;">Reject Candidate</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="detail-layout">
+
+      <!-- Left: Tabs + content -->
+      <div>
+        <div class="detail-tabs">
+          <button class="detail-tab active" onclick="switchTab('profile',this)">Profile</button>
+          <button class="detail-tab" onclick="switchTab('applications',this)">Applications <span style="background:rgba(99,102,241,.12);color:var(--red);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px;">3</span></button>
+          <button class="detail-tab" onclick="switchTab('documents',this)">Documents</button>
+          <button class="detail-tab" onclick="switchTab('notes',this)">Notes &amp; Activity</button>
+        </div>
+
+        <!-- Tab: Profile -->
+        <div id="tab-profile" class="tab-panel active">
+          <div class="card">
+            <div class="card-body" style="padding:22px 24px;">
+
+              <div class="section-block">
+                <div class="section-heading">About</div>
+                <p class="body-text">Arjun is a hands-on Senior Software Engineer with 6 years of experience building scalable backend services and frontend applications. He has led cross-functional teams at two startups and has deep expertise in distributed systems, REST APIs, and cloud-native architecture. Known for strong communication skills and a bias for shipping.</p>
+              </div>
+
+              <div class="section-block">
+                <div class="section-heading">Skills</div>
+                <div>
+                  <span class="skill-tag skill-primary">React</span>
+                  <span class="skill-tag skill-primary">TypeScript</span>
+                  <span class="skill-tag skill-primary">Node.js</span>
+                  <span class="skill-tag skill-primary">GraphQL</span>
+                  <span class="skill-tag skill-secondary">AWS</span>
+                  <span class="skill-tag skill-secondary">Docker</span>
+                  <span class="skill-tag skill-secondary">Kubernetes</span>
+                  <span class="skill-tag skill-neutral">PostgreSQL</span>
+                  <span class="skill-tag skill-neutral">Redis</span>
+                  <span class="skill-tag skill-neutral">Jest</span>
+                  <span class="skill-tag skill-neutral">CI/CD</span>
+                  <span class="skill-tag skill-neutral">Git</span>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-heading">Work Experience</div>
+                <div class="exp-list">
+                  <div class="exp-card">
+                    <div class="exp-logo" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);">FN</div>
+                    <div style="flex:1;">
+                      <div class="exp-role">Senior Software Engineer</div>
+                      <div class="exp-company">Finova Technologies · Bangalore</div>
+                      <div class="exp-dates">Jan 2022 – Present · 2 yrs 4 mo</div>
+                      <div class="exp-desc">Led development of a real-time payments dashboard serving 200K daily active users. Architected microservices migration reducing API latency by 40%.</div>
+                    </div>
+                  </div>
+                  <div class="exp-card">
+                    <div class="exp-logo" style="background:linear-gradient(135deg,#3B82F6,#0EA5E9);">ZP</div>
+                    <div style="flex:1;">
+                      <div class="exp-role">Software Engineer</div>
+                      <div class="exp-company">Zephyr Labs · Hyderabad</div>
+                      <div class="exp-dates">Jul 2019 – Dec 2021 · 2 yrs 6 mo</div>
+                      <div class="exp-desc">Built and maintained React-based SaaS product features. Owned the notifications and user settings modules end-to-end.</div>
+                    </div>
+                  </div>
+                  <div class="exp-card">
+                    <div class="exp-logo" style="background:linear-gradient(135deg,#10B981,#0D9488);">CF</div>
+                    <div style="flex:1;">
+                      <div class="exp-role">Junior Developer</div>
+                      <div class="exp-company">Codeforge Solutions · Pune</div>
+                      <div class="exp-dates">Aug 2018 – Jun 2019 · 11 mo</div>
+                      <div class="exp-desc">Developed REST APIs and maintained legacy PHP codebase. Transitioned team tooling to Git and introduced code review workflow.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-block" style="margin-bottom:0;">
+                <div class="section-heading">Education</div>
+                <div class="exp-list">
+                  <div class="exp-card">
+                    <div class="exp-logo" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">VIT</div>
+                    <div style="flex:1;">
+                      <div class="exp-role">B.Tech in Computer Science</div>
+                      <div class="exp-company">VIT University, Vellore</div>
+                      <div class="exp-dates">2014 – 2018 · CGPA 8.4/10</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Applications -->
+        <div id="tab-applications" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Job Applications</div><div class="card-subtitle">All JDs this candidate has been matched or applied to</div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>Job Description</th><th>Company</th><th>Match Score</th><th>Stage</th><th>Applied</th><th style="text-align:right;">Actions</th>
+                </tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;font-size:13px;">Senior Frontend Developer</td>
+                    <td style="font-size:13px;color:var(--text-secondary);">TechCorp India</td>
+                    <td><div class="score-bar-wrap"><span class="score-num high">82%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:82%;"></div></div></div></td>
+                    <td><span class="badge badge-info badge-dot">Interview</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 19</td>
+                    <td style="text-align:right;"><button class="btn btn-ghost btn-xs" onclick="location.href='15-jd-detail.html'">View JD →</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;font-size:13px;">Full Stack Engineer</td>
+                    <td style="font-size:13px;color:var(--text-secondary);">Nexus Digital</td>
+                    <td><div class="score-bar-wrap"><span class="score-num high">76%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:76%;"></div></div></div></td>
+                    <td><span class="badge badge-warning badge-dot">Screening</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 14</td>
+                    <td style="text-align:right;"><button class="btn btn-ghost btn-xs" onclick="location.href='15-jd-detail.html'">View JD →</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;font-size:13px;">Backend Engineer — Payments</td>
+                    <td style="font-size:13px;color:var(--text-secondary);">PaySpark Technologies</td>
+                    <td><div class="score-bar-wrap"><span class="score-num mid">68%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:68%;background:#F59E0B;"></div></div></div></td>
+                    <td><span class="badge badge-error badge-dot">Rejected</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Mar 28</td>
+                    <td style="text-align:right;"><button class="btn btn-ghost btn-xs" onclick="location.href='15-jd-detail.html'">View JD →</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Documents -->
+        <div id="tab-documents" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Documents</div><div class="card-subtitle">Resume and supporting documents</div></div>
+              <button class="btn btn-primary btn-sm" onclick="location.href='modal-03-upload-cv.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg>Upload New</button>
+            </div>
+            <div class="card-body" style="padding:14px 20px;display:flex;flex-direction:column;gap:10px;">
+
+              <div class="doc-card">
+                <div class="doc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <div style="flex:1;">
+                  <div class="doc-name">Arjun_Mehta_Resume_2025.pdf</div>
+                  <div class="doc-meta">PDF · 284 KB · Uploaded Apr 19, 2025</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+                  <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Download</button>
+                </div>
+              </div>
+
+              <div class="doc-card">
+                <div class="doc-icon" style="background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                <div style="flex:1;">
+                  <div class="doc-name">Arjun_Mehta_Cover_Letter.docx</div>
+                  <div class="doc-meta">Word Doc · 48 KB · Uploaded Apr 19, 2025</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+                  <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Download</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Notes & Activity -->
+        <div id="tab-notes" class="tab-panel">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header"><div class="card-title">Recruiter Notes</div></div>
+            <div class="card-body" style="padding:4px 20px 20px;">
+              <textarea class="notes-textarea" placeholder="Add a note about this candidate…">Strong React and TypeScript skills. Performed well in technical screen. Has led teams before — fits the senior profile. Recommend moving to final round.</textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:10px;gap:8px;">
+                <button class="btn btn-ghost btn-sm">Discard</button>
+                <button class="btn btn-primary btn-sm">Save Note</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Activity Timeline</div><div class="card-subtitle">All events for this candidate</div></div>
+            <div class="card-body" style="padding:8px 20px 16px;">
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(99,102,241,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Moved to <strong>Interview</strong> stage by Rohit K.</div>
+                    <div class="tl-meta">Today · 2:30 PM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(245,158,11,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Recruiter note added by <strong>Priya S.</strong></div>
+                    <div class="tl-meta">Today · 11:00 AM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(16,185,129,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Moved to <strong>Screening</strong> stage — passed initial filter</div>
+                    <div class="tl-meta">Apr 20 · 4:15 PM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(99,102,241,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Resume uploaded — match score <strong>82%</strong> for Senior Frontend Developer</div>
+                    <div class="tl-meta">Apr 19 · 9:45 AM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(59,130,246,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Candidate profile created</div>
+                    <div class="tl-meta">Apr 19 · 9:40 AM · by System</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="detail-sidebar">
+
+        <!-- Match Score Ring -->
+        <div class="card" style="border-top:3px solid var(--primary);">
+          <div class="card-header" style="padding-bottom:8px;"><div class="card-title">Match Score</div></div>
+          <div class="match-ring-wrap">
+            <!-- SVG donut ring: r=44, circ=276.5. 82% → dasharray="226.7 49.8", offset=-69.1 (start top) -->
+            <div style="position:relative;width:108px;height:108px;">
+              <svg width="108" height="108" viewBox="0 0 108 108">
+                <!-- Track -->
+                <circle cx="54" cy="54" r="44" fill="none" stroke="var(--border)" stroke-width="9"/>
+                <!-- Progress: 82% -->
+                <circle cx="54" cy="54" r="44" fill="none" stroke="url(#matchGrad)" stroke-width="9"
+                  stroke-linecap="round"
+                  stroke-dasharray="226.7 49.8"
+                  stroke-dashoffset="-69.1"
+                  transform="rotate(-90 54 54)"
+                  style="transform-origin:center;transform:rotate(-90deg);"/>
+                <defs>
+                  <linearGradient id="matchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366F1"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <span style="font-size:26px;font-weight:900;color:var(--text-primary);line-height:1;">82%</span>
+                <span style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:2px;">Match</span>
+              </div>
+            </div>
+            <div class="match-ring-label">Senior Frontend Developer<br><span style="font-size:11px;color:var(--text-muted);">TechCorp India</span></div>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="card">
+          <div class="card-header" style="padding-bottom:10px;"><div class="card-title">Contact Details</div></div>
+          <div class="card-body" style="padding:0 16px 14px;">
+            <div class="meta-row">
+              <div class="meta-key">Email</div>
+              <div class="meta-val" style="font-size:13px;word-break:break-all;">arjun.mehta@email.com</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Phone</div>
+              <div class="meta-val">+91 98765 43210</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Location</div>
+              <div class="meta-val">Bangalore, Karnataka</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Experience</div>
+              <div class="meta-val">6 Years</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Current CTC</div>
+              <div class="meta-val">₹22 LPA</div>
+            </div>
+            <div class="meta-row" style="margin-bottom:0;">
+              <div class="meta-key">Expected CTC</div>
+              <div class="meta-val">₹32–36 LPA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linked JD -->
+        <div class="card">
+          <div class="card-header" style="padding-bottom:10px;"><div class="card-title">Primary JD</div></div>
+          <div class="card-body" style="padding:0 16px 14px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;">TC</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Senior Frontend Developer</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">TechCorp India Pvt Ltd</div>
+              </div>
+            </div>
+            <span class="badge badge-success badge-dot" style="margin-bottom:12px;display:inline-flex;">Active</span>
+            <div>
+              <a href="15-jd-detail.html" style="font-size:13px;color:var(--red);font-weight:600;text-decoration:none;">View JD details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header" style="padding-bottom:10px;"><div class="card-title">Quick Actions</div></div>
+          <div class="card-body" style="padding:0 16px 14px;display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Move to Stage</div>
+              <select style="width:100%;background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;color:var(--text-primary);font-family:inherit;cursor:pointer;outline:none;">
+                <option>Applied</option>
+                <option>Screening</option>
+                <option selected>Interview</option>
+                <option>Offer</option>
+                <option>Hired</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width:100%;">Apply Stage Change</button>
+            <div style="height:1px;background:var(--border);margin:2px 0;"></div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Schedule Interview</button>
+            <button class="btn btn-ghost btn-sm" style="width:100%;color:var(--error);border-color:rgba(239,68,68,.3);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Reject Candidate</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.style.display='none'; p.classList.remove('active'); });
+  document.querySelectorAll('.detail-tab').forEach(function(t){ t.classList.remove('active'); });
+  var panel = document.getElementById('tab-' + id);
+  if (panel) { panel.style.display='block'; panel.classList.add('active'); }
+  el.classList.add('active');
+}
+// Ensure active panel shows on load
+document.addEventListener('DOMContentLoaded', function(){
+  var active = document.querySelector('.tab-panel.active');
+  if (active) active.style.display = 'block';
+});
+</script>
+<script src="_interactions.js"></script>
+</body>
+</html>

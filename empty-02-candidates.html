@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Candidates (Empty / No Results)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Job Descriptions</div>
+      <div class="nav-item active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates</div>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="header-title">Candidates</div>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Resume
+      </button>
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+      <div class="avatar">PS</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Candidates</h1>
+        <p>0 candidates matched your filters</p>
+      </div>
+    </div>
+
+    <!-- Filter bar with active filters shown -->
+    <div class="filter-bar" style="margin-bottom:20px;">
+      <div class="search-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input value="react developer" style="color:var(--text-primary);">
+      </div>
+      <select class="select"><option selected>Shortlisted</option></select>
+      <select class="select"><option selected>Last 7 days</option></select>
+      <!-- Active filter chips -->
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(27,43,75,0.08);color:var(--navy);border:1px solid rgba(27,43,75,0.15);padding:4px 10px;border-radius:var(--radius-full);font-size:12px;font-weight:600;">
+          Stage: Shortlisted <span style="cursor:pointer;color:var(--text-muted);">×</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(27,43,75,0.08);color:var(--navy);border:1px solid rgba(27,43,75,0.15);padding:4px 10px;border-radius:var(--radius-full);font-size:12px;font-weight:600;">
+          Last 7 days <span style="cursor:pointer;color:var(--text-muted);">×</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="color:var(--error);border-color:var(--error);">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Clear Filters
+      </button>
+    </div>
+
+    <!-- Table shell with empty state inside -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" style="accent-color:var(--navy);"></th>
+              <th>CANDIDATE</th><th>JD / ROLE</th><th>MATCH SCORE</th><th>STAGE</th><th>APPLIED</th><th>PARTNER</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="8">
+                <div style="padding:64px 40px;text-align:center;">
+                  <div style="width:80px;height:80px;margin:0 auto 20px;background:var(--surface-2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </div>
+                  <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">No results match your filters</h3>
+                  <p style="font-size:14px;color:var(--text-muted);max-width:340px;margin:0 auto 24px;line-height:1.7;">We couldn't find any candidates matching "react developer" in the Shortlisted stage from the last 7 days. Try clearing filters or uploading new resumes.</p>
+                  <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+                    <button class="btn btn-ghost" style="color:var(--error);border-color:var(--error);">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                      Clear All Filters
+                    </button>
+                    <button class="btn btn-primary">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Upload Resume
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

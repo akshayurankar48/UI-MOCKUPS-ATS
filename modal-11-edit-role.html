@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Edit User Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.bg-dim { position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:100; backdrop-filter:blur(6px); }
+.modal { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:200;
+  background:var(--surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg);
+  width:480px; display:flex; flex-direction:column; overflow:hidden; }
+.modal-header { padding:22px 28px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.modal-title { font-size:17px; font-weight:800; color:var(--text-primary); letter-spacing:-0.3px; }
+.modal-sub { font-size:12px; color:var(--text-muted); margin-top:3px; }
+.modal-body { padding:24px 28px; display:flex; flex-direction:column; gap:18px; }
+.modal-footer { padding:16px 28px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px; background:var(--surface-2); }
+.user-card { display:flex; align-items:center; gap:14px; padding:14px 16px; background:var(--surface-2); border:1.5px solid var(--border); border-radius:var(--radius); }
+.avatar-md { width:44px; height:44px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; font-weight:700; flex-shrink:0; }
+.role-option { display:flex; align-items:center; gap:12px; padding:12px 14px; border:2px solid var(--border); border-radius:var(--radius); cursor:pointer; transition:all .15s; }
+.role-option:hover { border-color:var(--border-strong); }
+.role-option.selected { border-color:var(--navy); background:rgba(27,43,75,0.05); }
+.role-option input[type=radio] { width:16px; height:16px; accent-color:var(--navy); flex-shrink:0; }
+.section-divider { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); padding-bottom:8px; border-bottom:1px solid var(--border); }
+</style>
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+
+<div style="position:fixed;inset:0;background:var(--bg);z-index:0;">
+  <div style="position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--navy);z-index:1;"></div>
+  <div style="position:fixed;left:240px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid var(--border);z-index:1;display:flex;align-items:center;padding:0 28px;">
+    <div style="font-size:17px;font-weight:700;">User Management</div>
+  </div>
+  <div style="position:fixed;left:240px;right:0;top:64px;bottom:0;padding:28px;z-index:1;opacity:0.3;">
+    <div style="height:400px;background:#fff;border-radius:14px;border:1px solid var(--border);"></div>
+  </div>
+</div>
+
+<div class="bg-dim"></div>
+
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">Edit User Role</div>
+      <div class="modal-sub">Change the access level for this user</div>
+    </div>
+    <button style="background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <!-- User being edited -->
+    <div class="user-card">
+      <div class="avatar-md">AS</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:14px;font-weight:700;color:var(--text-primary);">Ananya Sharma</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">ananya.sharma@company.com</div>
+      </div>
+      <span class="badge badge-info">HR</span>
+    </div>
+
+    <div class="section-divider">Select New Role</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="role-option">
+        <input type="radio" name="role">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary);">Admin</div>
+          <div style="font-size:12px;color:var(--text-muted);">Full system access — manage users, settings, and all data</div>
+        </div>
+      </div>
+      <div class="role-option selected">
+        <input type="radio" name="role" checked>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary);">HR</div>
+          <div style="font-size:12px;color:var(--text-muted);">Manage JDs, view all candidates, track pipeline</div>
+        </div>
+      </div>
+      <div class="role-option">
+        <input type="radio" name="role">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary);">Recruiter</div>
+          <div style="font-size:12px;color:var(--text-muted);">Upload CVs and update pipeline stages only</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info note -->
+    <div style="background:var(--info-bg);border:1px solid #BFDBFE;border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:#1D4ED8;display:flex;gap:8px;align-items:flex-start;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Role changes take effect immediately.
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-ghost">Cancel</button>
+    <button class="btn btn-primary">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Save Changes
+    </button>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

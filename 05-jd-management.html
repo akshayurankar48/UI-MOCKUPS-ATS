@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Job Descriptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.jd-title { font-weight:600; font-size:14px; }
+.jd-company { font-size:12px; color:var(--text-muted); }
+
+/* ── Advanced filter panel ───────────────────────────────── */
+.filter-panel {
+  display:none;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  margin-bottom:16px;
+  box-shadow:0 8px 32px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.12);
+  overflow:hidden;
+  animation:fade-up 160ms cubic-bezier(.22,1,.36,1) both;
+}
+.filter-panel.open { display:flex; flex-direction:column; }
+
+/* Panel header bar */
+.fp-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px 14px 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface-2);
+}
+.fp-header-title { font-size:13px; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px; }
+.fp-header-title svg { color:var(--red); }
+.fp-header-meta { font-size:12px; color:var(--text-muted); font-weight:400; }
+.fp-close { background:none; border:none; cursor:pointer; color:var(--text-muted); padding:4px; border-radius:6px; display:flex; align-items:center; }
+.fp-close:hover { background:var(--border); color:var(--text-primary); }
+
+/* Body grid */
+.fp-body { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0; }
+.fp-col {
+  padding:20px 24px;
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column; gap:16px;
+}
+.fp-col:last-child { border-right:none; }
+
+.fp-section { display:flex; flex-direction:column; gap:10px; }
+.fp-section-label {
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.9px;
+  color:var(--text-muted);
+  display:flex; align-items:center; gap:5px;
+}
+.fp-divider { height:1px; background:var(--border); margin:2px 0; }
+
+/* Range inputs */
+.fp-range { display:flex; align-items:center; gap:8px; }
+.fp-range-input {
+  flex:1; display:flex; align-items:center; gap:4px;
+  background:var(--surface-2); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:7px 10px;
+  font-size:13px; color:var(--text-primary);
+  transition:border-color .12s;
+}
+.fp-range-input:focus-within { border-color:var(--red); }
+.fp-range-input input { border:none; outline:none; background:transparent; font-size:13px; color:var(--text-primary); width:46px; font-family:inherit; }
+.fp-range-input .fp-unit { font-size:11px; color:var(--text-muted); font-weight:500; }
+.fp-range-sep { font-size:13px; color:var(--text-muted); font-weight:600; flex-shrink:0; }
+
+/* Checkboxes */
+.fp-check-list { display:flex; flex-direction:column; gap:6px; }
+.fp-check {
+  display:flex; align-items:center; gap:10px;
+  cursor:pointer; font-size:13px; color:var(--text-secondary);
+  padding:5px 8px; border-radius:6px; transition:background .1s;
+}
+.fp-check:hover { background:var(--surface-2); color:var(--text-primary); }
+.fp-check input[type=checkbox] { display:none; }
+.fp-check-box {
+  width:16px; height:16px; flex-shrink:0; border-radius:4px;
+  border:1.5px solid var(--border); background:var(--surface-2);
+  display:flex; align-items:center; justify-content:center;
+  transition:all .12s;
+}
+.fp-check input[type=checkbox]:checked ~ .fp-check-box {
+  background:var(--red); border-color:var(--red);
+}
+.fp-check input[type=checkbox]:checked ~ .fp-check-box::after {
+  content:''; width:8px; height:5px;
+  border-left:2px solid #fff; border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px); display:block;
+}
+
+/* Skill chips */
+.fp-skill-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.fp-skill-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--surface-2); border:1.5px solid var(--border);
+  border-radius:20px; padding:4px 11px;
+  font-size:12px; font-weight:500; color:var(--text-secondary);
+  cursor:pointer; transition:all .12s; user-select:none;
+}
+.fp-skill-chip:hover { border-color:rgba(99,102,241,.4); color:var(--text-primary); background:rgba(99,102,241,.06); }
+.fp-skill-chip.sel { background:rgba(99,102,241,.12); border-color:rgba(99,102,241,.5); color:#818CF8; font-weight:600; }
+.fp-skill-chip.sel::before { content:'✓ '; font-size:10px; }
+
+/* Footer */
+.fp-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 24px; border-top:1px solid var(--border);
+  background:var(--surface-2);
+}
+.fp-footer-meta { font-size:12px; color:var(--text-muted); }
+
+/* ── Active filter chips ─────────────────────────────────── */
+.active-chips { display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:14px; }
+.active-chips.visible { display:flex; }
+.filter-chip { display:inline-flex; align-items:center; gap:5px; background:rgba(99,102,241,.1); border:1.5px solid rgba(99,102,241,.25); border-radius:var(--radius-full); padding:4px 10px; font-size:12px; font-weight:600; color:var(--red); }
+.filter-chip button { background:none; border:none; cursor:pointer; color:var(--red); opacity:.6; padding:0; font-size:14px; line-height:1; display:flex; align-items:center; }
+.filter-chip button:hover { opacity:1; }
+.chips-clear { font-size:12px; font-weight:600; color:var(--text-muted); cursor:pointer; text-decoration:underline; }
+.chips-clear:hover { color:var(--red); }
+
+/* ── More Filters button ─────────────────────────────────── */
+.filter-more-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); font-size:13px; font-weight:600; color:var(--text-secondary); cursor:pointer; transition:all .12s; white-space:nowrap; }
+.filter-more-btn:hover { border-color:var(--red); color:var(--red); }
+.filter-more-btn.active { background:rgba(99,102,241,.08); border-color:var(--red); color:var(--red); }
+.filter-count { background:var(--red); color:#fff; border-radius:var(--radius-full); font-size:10px; font-weight:700; padding:1px 6px; margin-left:2px; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Job Descriptions</span></div><div class="header-title">Job Descriptions</div></div>
+    <div class="header-actions">
+      <div class="icon-btn" onclick="location.href='dropdown-01-notifications.html'" style="cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg" style="cursor:pointer;" onclick="location.href='dropdown-02-profile-menu.html'">AR</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Job Descriptions</h1><p>Manage and track all active, draft, and closed job postings.</p></div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost" onclick="location.href='modal-02-upload-jd.html'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Upload JD</button>
+        <button class="btn btn-primary" onclick="location.href='modal-01-create-jd.html'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create JD</button>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar" style="margin-bottom:12px;">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search job descriptions...">
+      </div>
+      <select class="select"><option>All Status</option><option>Active</option><option>Draft</option><option>Closed</option></select>
+      <select class="select"><option>All Locations</option><option>Bangalore</option><option>Mumbai</option><option>Remote</option></select>
+      <select class="select"><option>All Departments</option><option>Engineering</option><option>Product</option><option>Sales</option></select>
+      <button class="filter-more-btn" id="filter-toggle-btn" onclick="toggleFilterPanel()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        More Filters
+        <span class="filter-count" id="filter-count" style="display:none;">0</span>
+      </button>
+    </div>
+
+    <!-- Advanced filter panel -->
+    <div class="filter-panel" id="filter-panel">
+
+      <!-- Panel header -->
+      <div class="fp-header">
+        <div class="fp-header-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Advanced Filters
+          <span class="fp-header-meta" id="fp-active-label"></span>
+        </div>
+        <button class="fp-close" onclick="toggleFilterPanel()" title="Close filters">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Body columns -->
+      <div class="fp-body">
+
+        <!-- Col 1: Skills -->
+        <div class="fp-col">
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Skills</div>
+            <div class="fp-skill-tags">
+              <span class="fp-skill-chip" onclick="toggleChip(this,'React')">React</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Python')">Python</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Node.js')">Node.js</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'TypeScript')">TypeScript</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'AWS')">AWS</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Golang')">Golang</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Kubernetes')">Kubernetes</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Spark')">Spark</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'Docker')">Docker</span>
+              <span class="fp-skill-chip" onclick="toggleChip(this,'GraphQL')">GraphQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Experience + Employment Type -->
+        <div class="fp-col">
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Experience (years)</div>
+            <div class="fp-range">
+              <div class="fp-range-input"><span class="fp-unit">Min</span><input type="number" placeholder="0" min="0" max="30"></div>
+              <span class="fp-range-sep">–</span>
+              <div class="fp-range-input"><span class="fp-unit">Max</span><input type="number" placeholder="20" min="0" max="30"></div>
+            </div>
+          </div>
+          <div class="fp-divider"></div>
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Employment Type</div>
+            <div class="fp-check-list">
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Full-time</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Contract</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Part-time</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Internship</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Salary + CVs Received -->
+        <div class="fp-col">
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Salary Range (LPA)</div>
+            <div class="fp-range">
+              <div class="fp-range-input"><span class="fp-unit">₹</span><input type="number" placeholder="0" min="0"><span class="fp-unit">L</span></div>
+              <span class="fp-range-sep">–</span>
+              <div class="fp-range-input"><span class="fp-unit">₹</span><input type="number" placeholder="50" min="0"><span class="fp-unit">L</span></div>
+            </div>
+          </div>
+          <div class="fp-divider"></div>
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>CVs Received</div>
+            <div class="fp-check-list">
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>None (0)</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>1 – 20</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>21 – 50</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>50+</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Posted Date + Work Mode -->
+        <div class="fp-col">
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Posted Date</div>
+            <div class="fp-check-list">
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Today</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Last 7 days</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Last 30 days</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Last 90 days</label>
+            </div>
+          </div>
+          <div class="fp-divider"></div>
+          <div class="fp-section">
+            <div class="fp-section-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Work Mode</div>
+            <div class="fp-check-list">
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>On-site</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Remote</label>
+              <label class="fp-check"><input type="checkbox"><span class="fp-check-box"></span>Hybrid</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panel footer -->
+      <div class="fp-footer">
+        <span class="fp-footer-meta" id="fp-count-label">No filters applied</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="clearAllFilters()">Clear all</button>
+          <button class="btn btn-primary btn-sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active filter chips -->
+    <div class="active-chips" id="active-chips" style="margin-bottom:16px;">
+      <span style="font-size:12px;color:var(--text-muted);font-weight:500;margin-right:2px;">Active:</span>
+      <span class="chips-clear" onclick="clearAllFilters()">Clear all</span>
+    </div>
+
+    <!-- Stats strip -->
+    <div style="display:flex;gap:24px;margin-bottom:20px;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+      <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--success);"></div><span style="font-size:13px;color:var(--text-secondary);">Active: <strong style="color:var(--text-primary);">8</strong></span></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--warning);"></div><span style="font-size:13px;color:var(--text-secondary);">Draft: <strong style="color:var(--text-primary);">3</strong></span></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--text-muted);"></div><span style="font-size:13px;color:var(--text-secondary);">Closed: <strong style="color:var(--text-primary);">1</strong></span></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="font-size:13px;color:var(--text-secondary);">Total CVs received: <strong style="color:var(--text-primary);">312</strong></div>
+    </div>
+
+    <!-- JD Table -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:36px;padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></th>
+            <th>Job Title <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Location <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Skills</th>
+            <th>Experience <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Salary <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>CVs <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Status</th>
+            <th>Created <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th style="text-align:right;">Actions</th>
+          </tr></thead>
+          <tbody>
+            <!-- Row 1: Active -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);" checked></td>
+              <td>
+                <div><div class="jd-title">Senior Frontend Developer</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>TechCorp India Pvt Ltd</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</div></td>
+              <td><span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+3</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5–8 yrs</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹18L–₹28L</div></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4;">32<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/50</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:64%;"></div></div></div></td>
+              <td><span class="badge badge-success badge-dot">Active</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 10, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view" title="View JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action danger" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Row 2: Active -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td>
+                <div><div class="jd-title">Data Engineer — Pipeline & ML</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>DataSynth Analytics</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hyderabad / Remote</div></td>
+              <td><span class="tag">Python</span> <span class="tag">Spark</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+2</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4–7 yrs</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹15L–₹25L</div></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4;">18<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/40</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:45%;"></div></div></div></td>
+              <td><span class="badge badge-success badge-dot">Active</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 8, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view" title="View JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action danger" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Row 3: Active -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td>
+                <div><div class="jd-title">Product Manager — B2B SaaS</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Nexus Product Labs</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai, India</div></td>
+              <td><span class="tag">Product Strategy</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+4</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6–10 yrs</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹22L–₹35L</div></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4;">27<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/50</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:54%;"></div></div></div></td>
+              <td><span class="badge badge-success badge-dot">Active</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 5, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view" title="View JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action danger" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Row 4: Draft -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td>
+                <div><div class="jd-title">DevOps Engineer — Cloud & CI/CD</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>CloudBase Systems</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote / Hybrid</div></td>
+              <td><span class="tag">AWS</span> <span class="tag">Kubernetes</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+1</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3–6 yrs</div></td>
+              <td><span style="font-size:12px;color:var(--text-muted);font-style:italic;">TBD</span></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-muted);line-height:1.4;">0<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/30</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:0%;"></div></div></div></td>
+              <td><span class="badge badge-warning badge-dot">Draft</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 18, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-primary" title="Publish JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Publish</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action danger" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Row 5: Active -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td>
+                <div><div class="jd-title">React Native Mobile Developer</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>AppFusion Digital</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Pune, India</div></td>
+              <td><span class="tag">React Native</span> <span class="tag">Redux</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+2</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3–5 yrs</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹12L–₹20L</div></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4;">41<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/60</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:68%;"></div></div></div></td>
+              <td><span class="badge badge-success badge-dot">Active</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Mar 28, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view" title="View JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action danger" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Row 6: Closed -->
+            <tr style="opacity:0.7;">
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td>
+                <div><div class="jd-title" style="color:var(--text-muted);">Backend Engineer — Go / gRPC</div><div class="jd-company" style="display:flex;align-items:center;gap:4px;margin-top:3px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>InfraGrid Tech</div></div>
+              </td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</div></td>
+              <td><span class="tag">Golang</span> <span class="tag">gRPC</span> <span class="tag" style="color:var(--text-muted);background:var(--surface-2);">+1</span></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4–7 yrs</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹20L–₹30L</div></td>
+              <td><div style="min-width:60px;"><div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4;">54<span style="font-size:11px;color:var(--text-muted);font-weight:400;">/75</span></div><div class="progress-bar" style="margin-top:5px;width:56px;"><div class="progress-fill" style="width:72%;"></div></div></div></td>
+              <td><span class="badge badge-neutral badge-dot">Closed</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Mar 15, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view" title="View JD"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-btn-primary" title="Reopen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.88"/></svg>Reopen</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--border);">
+        <div style="font-size:13px;color:var(--text-muted);">Showing <strong>6</strong> of <strong>12</strong> job descriptions</div>
+        <div class="pagination">
+          <div class="page-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></div>
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="_interactions.js"></script>
+<script>
+function toggleFilterPanel() {
+  var panel = document.getElementById('filter-panel');
+  var btn = document.getElementById('filter-toggle-btn');
+  var isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn.classList.toggle('active', !isOpen);
+}
+
+function toggleChip(el, name) {
+  el.classList.toggle('sel');
+  syncActiveChips();
+}
+
+function syncActiveChips() {
+  var chips = document.getElementById('active-chips');
+  var sel = Array.from(document.querySelectorAll('.fp-skill-chip.sel')).map(function(c){ return c.textContent.replace('✓ ','').trim(); });
+  var countEl = document.getElementById('filter-count');
+  var footerLabel = document.getElementById('fp-count-label');
+
+  var existing = Array.from(chips.querySelectorAll('.filter-chip'));
+  existing.forEach(function(c){ if(c.dataset.type === 'skill') c.remove(); });
+  var ref = chips.querySelector('.chips-clear');
+  sel.forEach(function(name){
+    var chip = document.createElement('span');
+    chip.className = 'filter-chip';
+    chip.dataset.type = 'skill';
+    chip.innerHTML = name + ' <button onclick="removeChip(this,\''+name+'\')">×</button>';
+    chips.insertBefore(chip, ref);
+  });
+  var total = chips.querySelectorAll('.filter-chip').length;
+  chips.classList.toggle('visible', total > 0);
+  countEl.textContent = total;
+  countEl.style.display = total > 0 ? '' : 'none';
+  if (footerLabel) footerLabel.textContent = total > 0 ? total + ' filter' + (total > 1 ? 's' : '') + ' active' : 'No filters applied';
+}
+
+function removeChip(btn, name) {
+  btn.closest('.filter-chip').remove();
+  // deselect matching skill chip
+  document.querySelectorAll('.fp-skill-chip').forEach(function(c){
+    if(c.textContent.trim() === name) c.classList.remove('sel');
+  });
+  var chips = document.getElementById('active-chips');
+  var total = chips.querySelectorAll('.filter-chip').length;
+  chips.classList.toggle('visible', total > 0);
+  var countEl = document.getElementById('filter-count');
+  countEl.textContent = total;
+  countEl.style.display = total > 0 ? '' : 'none';
+}
+
+function clearAllFilters() {
+  document.querySelectorAll('.fp-skill-chip.sel').forEach(function(c){ c.classList.remove('sel'); });
+  document.querySelectorAll('.fp-check input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+  document.getElementById('active-chips').innerHTML = '<span style="font-size:12px;color:var(--text-muted);font-weight:500;margin-right:2px;">Active:</span><span class="chips-clear" onclick="clearAllFilters()">Clear all</span>';
+  document.getElementById('active-chips').classList.remove('visible');
+  var countEl = document.getElementById('filter-count');
+  countEl.textContent = '0';
+  countEl.style.display = 'none';
+  var footerLabel = document.getElementById('fp-count-label');
+  if (footerLabel) footerLabel.textContent = 'No filters applied';
+}
+</script>
+</body>
+</html>

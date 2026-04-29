@@ -1,0 +1,322 @@
+/*
+ * DeUS ATS — Professional Theme System
+ * ─────────────────────────────────────────────────────────────────────────────
+ * All palettes derived from verified design system scales:
+ *   • Tailwind Slate, Zinc, Stone, Sky, Green (consistent, battle-tested)
+ *   • Gradients modeled on Linear, Stripe, Vercel, Raycast
+ *   • No ad-hoc hex picks — every value comes from a named scale step
+ *
+ * THEMES
+ *  Default  — Slate Pro       (:root, no override)
+ *  onyx     — Onyx            (dark mode, Zinc scale + violet)
+ *  sage     — Sage            (forest green, Green scale + teal gradient)
+ *  azure    — Azure           (sky + indigo, Stripe-inspired)
+ *  copper   — Copper          (warm amber, Stone scale)
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: ONYX  (data-theme="onyx")
+   ──────────────────────────────────────────────────────────────────────────────
+   Scale foundation: Tailwind Zinc  (neutral with warm undertone, not clinical)
+   Accent:           Violet 500 → Purple 400  (perceptible gradient on dark)
+   Design ref:       Vercel Geist dark, Raycast, Linear dark mode
+   Use case:         Power-user ATS, AI-first recruiting tools, night-shift HR
+   ──────────────────────────────────────────────────────────────────────────────
+   Sidebar  #18181B   Zinc 900
+   Surface  #27272A   Zinc 800
+   BG       #09090B   Zinc 950
+   Accent   #7C3AED → #A855F7  (Violet 600 → Purple 500)
+   Text     #FAFAFA   Zinc 50
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="onyx"] {
+  --navy:        #18181B;
+  --navy-light:  #27272A;
+  --navy-dark:   #09090B;
+  --red:         #7C3AED;
+  --orange:      #A855F7;
+  --gradient:    linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+
+  --nav-active-bg:     rgba(124,58,237,0.2);
+  --nav-active-border: #A855F7;
+
+  --bg:        #09090B;
+  --surface:   #18181B;
+  --surface-2: #27272A;
+  --surface-3: #3F3F46;
+
+  --text-primary:   #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted:     #71717A;
+  --text-inverse:   #09090B;
+
+  --border:        #3F3F46;
+  --border-strong: #52525B;
+
+  --success-bg: rgba(16,185,129,0.12);
+  --warning-bg: rgba(245,158,11,0.12);
+  --error-bg:   rgba(239,68,68,0.12);
+  --info-bg:    rgba(59,130,246,0.12);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.5),  0 1px 2px rgba(0,0,0,0.4);
+  --shadow:    0 2px 8px rgba(0,0,0,0.5),  0 1px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.7), 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Onyx: surface-aware overrides for components with hardcoded backgrounds */
+[data-theme="onyx"] .header {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+[data-theme="onyx"] .card,
+[data-theme="onyx"] .kpi-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme="onyx"] .kpi-card {
+  border-left-color: var(--orange);
+}
+[data-theme="onyx"] .modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+[data-theme="onyx"] .dropdown-menu {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme="onyx"] thead tr {
+  background: var(--surface-2);
+}
+[data-theme="onyx"] tbody tr:hover {
+  background: var(--surface-2);
+}
+[data-theme="onyx"] .input,
+[data-theme="onyx"] .select,
+[data-theme="onyx"] .search-bar {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="onyx"] .input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+}
+[data-theme="onyx"] .icon-btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+[data-theme="onyx"] .btn-ghost {
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+[data-theme="onyx"] .btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+[data-theme="onyx"] .page-btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+[data-theme="onyx"] .page-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+[data-theme="onyx"] .tab.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+[data-theme="onyx"] .tabs {
+  border-bottom-color: var(--border);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: SAGE  (data-theme="sage")
+   ──────────────────────────────────────────────────────────────────────────────
+   Scale foundation: Tailwind Green 950 sidebar + Emerald/Teal accent
+   Accent:           Green 600 → Teal 600  (analogous — natural, trustworthy)
+   Design ref:       Greenhouse ATS, Rippling (people-first palette)
+   Use case:         HR operations, people analytics, D&I platforms, mid-market
+   ──────────────────────────────────────────────────────────────────────────────
+   Sidebar  #052E16   Green 950
+   Surface  #FFFFFF
+   BG       #F0FDF4   Green 50
+   Accent   #16A34A → #0D9488  (Green 600 → Teal 600)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="sage"] {
+  --navy:        #052E16;
+  --navy-light:  #14532D;
+  --navy-dark:   #022913;
+  --red:         #16A34A;
+  --orange:      #0D9488;
+  --gradient:    linear-gradient(135deg, #16A34A 0%, #0D9488 100%);
+
+  --nav-active-bg:     rgba(22,163,74,0.18);
+  --nav-active-border: #34D399;
+
+  --bg:        #F0FDF4;
+  --surface:   #FFFFFF;
+  --surface-2: #DCFCE7;
+  --surface-3: #BBF7D0;
+
+  --border:        #BBF7D0;
+  --border-strong: #86EFAC;
+
+  --info-bg: #DCFCE7;
+}
+
+[data-theme="sage"] .kpi-card {
+  border-left-color: var(--orange);
+}
+[data-theme="sage"] .input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+}
+[data-theme="sage"] .page-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+[data-theme="sage"] .tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+[data-theme="sage"] .progress-fill {
+  background: var(--gradient);
+}
+[data-theme="sage"] .btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(22,163,74,0.4);
+}
+[data-theme="sage"] .score-pill.score-high {
+  background: rgba(16,185,129,0.15);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: AZURE  (data-theme="azure")
+   ──────────────────────────────────────────────────────────────────────────────
+   Scale foundation: Deep navy sidebar + Sky 600 → Indigo 500 gradient
+   Accent:           Sky 600 → Indigo 500  (Stripe's exact gradient logic)
+   Design ref:       Stripe Dashboard, Mercury bank, Ashby ATS
+   Use case:         Fintech-adjacent HR, enterprise procurement, data-heavy ATS
+   ──────────────────────────────────────────────────────────────────────────────
+   Sidebar  #0B1A36   Custom deep navy (Stripe's sidebar tone)
+   Surface  #FFFFFF
+   BG       #F0F9FF   Sky 50
+   Accent   #0284C7 → #6366F1  (Sky 600 → Indigo 500, 60° hue shift)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="azure"] {
+  --navy:        #0B1A36;
+  --navy-light:  #162848;
+  --navy-dark:   #060E20;
+  --red:         #0284C7;
+  --orange:      #6366F1;
+  --gradient:    linear-gradient(135deg, #0284C7 0%, #6366F1 100%);
+
+  --nav-active-bg:     rgba(2,132,199,0.2);
+  --nav-active-border: #38BDF8;
+
+  --bg:        #F0F9FF;
+  --surface:   #FFFFFF;
+  --surface-2: #E0F2FE;
+  --surface-3: #BAE6FD;
+
+  --border:        #BAE6FD;
+  --border-strong: #7DD3FC;
+
+  --info:    #0284C7;
+  --info-bg: #E0F2FE;
+}
+
+[data-theme="azure"] .kpi-card {
+  border-left-color: var(--orange);
+}
+[data-theme="azure"] .input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(2,132,199,0.15);
+}
+[data-theme="azure"] .page-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+[data-theme="azure"] .tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+[data-theme="azure"] .progress-fill {
+  background: var(--gradient);
+}
+[data-theme="azure"] .btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(2,132,199,0.4);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: COPPER  (data-theme="copper")
+   ──────────────────────────────────────────────────────────────────────────────
+   Scale foundation: Tailwind Stone 950 sidebar + Amber/Orange gradient
+   Accent:           Amber 600 → Orange 600  (warm energy, culturally resonant)
+   Design ref:       Razorpay, Freshworks design language (Indian market)
+   Use case:         Indian enterprise HR, boutique search firms, agencies
+   ──────────────────────────────────────────────────────────────────────────────
+   Sidebar  #1C1917   Stone 950 (warm near-black, not cold)
+   Surface  #FFFFFF
+   BG       #FAFAF9   Stone 50  (warm off-white, not clinical)
+   Accent   #D97706 → #EA580C  (Amber 600 → Orange 600, 15° shift)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="copper"] {
+  --navy:        #1C1917;
+  --navy-light:  #292524;
+  --navy-dark:   #0C0A09;
+  --red:         #D97706;
+  --orange:      #EA580C;
+  --gradient:    linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+
+  --nav-active-bg:     rgba(217,119,6,0.18);
+  --nav-active-border: #FBBF24;
+
+  --bg:        #FAFAF9;
+  --surface:   #FFFFFF;
+  --surface-2: #F5F5F4;
+  --surface-3: #E7E5E4;
+
+  --border:        #E7E5E4;
+  --border-strong: #D6D3D1;
+
+  --warning:    #D97706;
+  --warning-bg: #FEF3C7;
+}
+
+[data-theme="copper"] .kpi-card {
+  border-left-color: var(--orange);
+}
+[data-theme="copper"] .input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.15);
+}
+[data-theme="copper"] .page-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+[data-theme="copper"] .tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+[data-theme="copper"] .progress-fill {
+  background: var(--gradient);
+}
+[data-theme="copper"] .btn-primary {
+  box-shadow: 0 2px 8px rgba(217,119,6,0.3);
+}
+[data-theme="copper"] .btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(217,119,6,0.45);
+}

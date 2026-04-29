@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Candidates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.candidate-name { font-weight:600; font-size:14px; }
+.candidate-email { font-size:12px; color:var(--text-muted); margin-top:1px; }
+.ai-chip { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.15));border:1px solid rgba(99,102,241,.25);color:#818CF8;letter-spacing:.3px; }
+.score-cell { display:flex;flex-direction:column;gap:4px; }
+.score-row { display:flex;align-items:center;gap:6px; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Candidates</span></div><div class="header-title">Candidate List</div></div>
+    <div class="header-actions">
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg" style="cursor:pointer;">AR</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Candidates</h1><p>All candidates across all job descriptions with match scores and pipeline status.</p></div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>
+        <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Upload Resume</button>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search by name, email, or skill...">
+      </div>
+      <select class="select"><option>All Job Descriptions</option><option>Senior Frontend Dev</option><option>Data Engineer</option><option>Product Manager</option></select>
+      <select class="select"><option>All Stages</option><option>Screening</option><option>Interview</option><option>Technical</option><option>Offer</option></select>
+      <select class="select"><option>Score: Any</option><option>Above 80%</option><option>60%–80%</option><option>Below 60%</option></select>
+      <button class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>More Filters</button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:36px;padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></th>
+            <th>Candidate <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Contact</th>
+            <th>Job Description <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Experience <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Match Score <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th>Stage</th>
+            <th>Partner</th>
+            <th>Updated <svg class="sort-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></th>
+            <th style="text-align:right;">Actions</th>
+          </tr></thead>
+          <tbody>
+            <!-- Priya Ramesh -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);" checked></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-indigo" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">PR</div><div><div class="candidate-name">Priya Ramesh</div><div class="candidate-email">priya.ramesh@gmail.com</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 98765 43210</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Senior Frontend Dev</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>6.5 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:89%;"></div></div><span class="score-pill score-high">89%</span></div><span class="ai-chip">✦ AI Match</span></div></td>
+              <td><span class="badge badge-success badge-dot">Shortlisted</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">TalentBridge</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 21, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action" title="Download CV"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Sneha Mehta -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-blue" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">SM</div><div><div class="candidate-name">Sneha Mehta</div><div class="candidate-email">sneha.mehta@outlook.com</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 87654 32109</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Product Manager</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>8 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:91%;"></div></div><span class="score-pill score-high">91%</span></div><span class="ai-chip">✦ AI Match</span></div></td>
+              <td><span class="badge badge-info badge-dot">Interview</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">InnoRecruit</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 20, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action" title="Download CV"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Amit Kumar -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-green" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">AK</div><div><div class="candidate-name">Amit Kumar</div><div class="candidate-email">amit.kumar@yahoo.in</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 76543 21098</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Data Engineer</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>5 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:67%;background:#F59E0B;"></div></div><span class="score-pill score-mid">67%</span></div><span class="ai-chip">✦ AI Match</span></div></td>
+              <td><span class="badge badge-warning badge-dot">Screening</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">TalentBridge</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 21, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action" title="Download CV"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Divya Gupta -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-teal" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">DG</div><div><div class="candidate-name">Divya Gupta</div><div class="candidate-email">divya.gupta@gmail.com</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 65432 10987</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Backend Developer</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>4.5 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:78%;"></div></div><span class="score-pill score-high">78%</span></div><span class="ai-chip">✦ AI Match</span></div></td>
+              <td><span class="badge badge-info badge-dot">Technical</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">HireEdge</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 19, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action" title="Download CV"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Rohan Verma — Rejected -->
+            <tr style="opacity:0.75;">
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-rose" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">RV</div><div><div class="candidate-name">Rohan Verma</div><div class="candidate-email">rohan.verma@hotmail.com</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 54321 09876</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>DevOps Engineer</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>3 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:44%;background:#EF4444;"></div></div><span class="score-pill score-low">44%</span></div></div></td>
+              <td><span class="badge badge-error badge-dot">Rejected</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">—</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 20, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action danger" title="Remove"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+              </div></td>
+            </tr>
+            <!-- Kavya Nair -->
+            <tr>
+              <td style="padding-left:16px;"><input type="checkbox" style="accent-color:var(--primary);"></td>
+              <td><div style="display:flex;align-items:center;gap:11px;"><div class="avatar av-amber" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">KN</div><div><div class="candidate-name">Kavya Nair</div><div class="candidate-email">kavya.nair@gmail.com</div></div></div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.61 5a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 91234 56789</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>React Native Dev</div></td>
+              <td><div class="cell-icon-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>4 yrs</div></td>
+              <td><div class="score-cell"><div class="score-row"><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:83%;"></div></div><span class="score-pill score-high">83%</span></div><span class="ai-chip">✦ AI Match</span></div></td>
+              <td><span class="badge badge-success badge-dot">Offer Stage</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">InnoRecruit</span></td>
+              <td><span style="font-size:12px;color:var(--text-muted);">Apr 18, 2025</span></td>
+              <td style="text-align:right;"><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+                <button class="tbl-btn-view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+                <button class="tbl-action" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="tbl-action" title="Download CV"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--border);">
+        <div style="font-size:13px;color:var(--text-muted);">Showing <strong>6</strong> of <strong>48</strong> candidates &nbsp;·&nbsp; <a href="#" style="color:var(--primary);font-weight:600;text-decoration:none;">2 selected</a></div>
+        <div class="pagination">
+          <div class="page-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></div>
+          <div class="page-btn active">1</div><div class="page-btn">2</div><div class="page-btn">3</div><div class="page-btn">4</div><div class="page-btn">5</div>
+          <div class="page-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Templates (Empty)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Job Descriptions</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates</div>
+      <div class="nav-item active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Templates</div>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="header-title">Templates</div>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Create Template
+      </button>
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+      <div class="avatar">PS</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Templates</h1>
+        <p>Reusable documents for offers, emails, and JDs</p>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="card" style="padding:80px 40px;text-align:center;margin-top:40px;">
+      <div style="width:120px;height:120px;margin:0 auto 28px;background:linear-gradient(135deg,rgba(124,58,237,0.07),rgba(139,92,246,0.07));border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <h2 style="font-size:20px;font-weight:800;color:var(--text-primary);margin-bottom:10px;letter-spacing:-0.3px;">No templates yet</h2>
+      <p style="font-size:14px;color:var(--text-muted);max-width:400px;margin:0 auto 32px;line-height:1.7;">Create reusable document templates for offer letters, job descriptions, and interview emails. Upload a DOCX or PDF and add variable placeholders to personalise them.</p>
+      <button class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Create your first template
+      </button>
+
+      <!-- Template type cards -->
+      <div style="margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:700px;margin-left:auto;margin-right:auto;">
+        <div style="padding:20px 16px;background:var(--surface-2);border:1.5px dashed var(--border);border-radius:var(--radius-lg);text-align:center;cursor:pointer;transition:all .15s;">
+          <div style="font-size:28px;margin-bottom:8px;">📄</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Offer Letter</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">For placement offers</div>
+        </div>
+        <div style="padding:20px 16px;background:var(--surface-2);border:1.5px dashed var(--border);border-radius:var(--radius-lg);text-align:center;cursor:pointer;">
+          <div style="font-size:28px;margin-bottom:8px;">📋</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Job Description</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Standard JD format</div>
+        </div>
+        <div style="padding:20px 16px;background:var(--surface-2);border:1.5px dashed var(--border);border-radius:var(--radius-lg);text-align:center;cursor:pointer;">
+          <div style="font-size:28px;margin-bottom:8px;">✉️</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Email Template</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Interview invites</div>
+        </div>
+        <div style="padding:20px 16px;background:var(--surface-2);border:1.5px dashed var(--border);border-radius:var(--radius-lg);text-align:center;cursor:pointer;">
+          <div style="font-size:28px;margin-bottom:8px;">📝</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Feedback Form</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Interview scoring</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

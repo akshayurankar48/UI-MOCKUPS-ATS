@@ -1,0 +1,10 @@
+{
+  "name": "DeUS ATS — Import Mockups",
+  "id": "deus-ats-import-mockups",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:3334"]
+  }
+}

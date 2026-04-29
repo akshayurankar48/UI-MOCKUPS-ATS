@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.crm-layout { display:grid; grid-template-columns:340px 1fr; gap:16px; }
+.company-item { padding:12px 14px; border-radius:var(--radius-sm); cursor:pointer; border:1px solid transparent; transition:all .15s; }
+.company-item:hover { background:var(--surface-2); border-color:var(--border); }
+.company-item.active { background:rgba(27,43,75,0.06); border-color:rgba(27,43,75,0.15); }
+.company-name { font-size:14px; font-weight:600; color:var(--text-primary); }
+.company-stats { display:flex; gap:10px; margin-top:5px; }
+.company-stat { font-size:11px; color:var(--text-muted); }
+.accordion-item { border-bottom:1px solid var(--border); }
+.accordion-header { padding:14px 20px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+.accordion-header:hover { background:var(--surface-2); }
+.accordion-title { font-size:14px; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px; }
+.accordion-body { padding:0 20px 16px; }
+.contact-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+.contact-row:last-child { border-bottom:none; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Partners</span></div><div class="header-title">Recruitment Partners</div></div>
+    <div class="header-actions">
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Recruitment Partners</h1><p>Manage your network of recruitment and staffing partners.</p></div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost">Export</button>
+        <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Partner</button>
+      </div>
+    </div>
+
+    <div class="crm-layout">
+      <!-- Left Panel -->
+      <div class="card" style="overflow:hidden;">
+        <div style="padding:14px 14px 10px;border-bottom:1px solid var(--border);">
+          <div class="search-bar" style="min-width:unset;width:100%;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search partners..."></div>
+        </div>
+        <div style="padding:8px;overflow-y:auto;max-height:680px;">
+          <div class="company-item active">
+            <div style="display:flex;align-items:center;gap:9px;"><div style="width:34px;height:34px;border-radius:8px;background:var(--gradient);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:12px;color:#fff;">TB</div><div><div class="company-name">TalentBridge Consulting</div><div style="font-size:12px;color:var(--text-muted);">Recruitment Agency · Pan India</div></div></div>
+            <div class="company-stats"><div class="company-stat">18 Candidates sent</div><div class="company-stat">6 Placed</div></div>
+          </div>
+          <div class="company-item">
+            <div style="display:flex;align-items:center;gap:9px;"><div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#3B82F6,#6366F1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:12px;color:#fff;">IR</div><div><div class="company-name">InnoRecruit Solutions</div><div style="font-size:12px;color:var(--text-muted);">Executive Search · Bangalore</div></div></div>
+            <div class="company-stats"><div class="company-stat">12 Candidates sent</div><div class="company-stat">4 Placed</div></div>
+          </div>
+          <div class="company-item">
+            <div style="display:flex;align-items:center;gap:9px;"><div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:12px;color:#fff;">HE</div><div><div class="company-name">HireEdge Partners</div><div style="font-size:12px;color:var(--text-muted);">IT Staffing · Mumbai</div></div></div>
+            <div class="company-stats"><div class="company-stat">8 Candidates sent</div><div class="company-stat">2 Placed</div></div>
+          </div>
+          <div class="company-item">
+            <div style="display:flex;align-items:center;gap:9px;"><div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#F59E0B,#D97706);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:12px;color:#fff;">PS</div><div><div class="company-name">PeopleSprint HR</div><div style="font-size:12px;color:var(--text-muted);">HR Consulting · Hyderabad</div></div></div>
+            <div class="company-stats"><div class="company-stat">5 Candidates sent</div><div class="company-stat">1 Placed</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Detail -->
+      <div class="card" style="overflow:hidden;">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%);color:#fff;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;">TB</div>
+              <div>
+                <div style="font-size:20px;font-weight:800;margin-bottom:4px;">TalentBridge Consulting</div>
+                <div style="font-size:13px;opacity:0.8;display:flex;gap:16px;"><span>Recruitment Agency</span><span>·</span><span>Pan India</span><span>·</span><span>Since 2018</span></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm" style="background:white;color:var(--red);">Manage Partner</button>
+            </div>
+          </div>
+        </div>
+        <!-- Stats -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);">
+          <div style="padding:16px 20px;text-align:center;border-right:1px solid var(--border);"><div style="font-size:22px;font-weight:800;color:var(--text-primary);">18</div><div style="font-size:12px;color:var(--text-muted);">Candidates Sent</div></div>
+          <div style="padding:16px 20px;text-align:center;border-right:1px solid var(--border);"><div style="font-size:22px;font-weight:800;color:var(--text-primary);">6</div><div style="font-size:12px;color:var(--text-muted);">Successfully Placed</div></div>
+          <div style="padding:16px 20px;text-align:center;border-right:1px solid var(--border);"><div style="font-size:22px;font-weight:800;color:var(--success);">33%</div><div style="font-size:12px;color:var(--text-muted);">Placement Rate</div></div>
+          <div style="padding:16px 20px;text-align:center;"><div style="font-size:22px;font-weight:800;color:var(--text-primary);">3</div><div style="font-size:12px;color:var(--text-muted);">Active JD Mappings</div></div>
+        </div>
+
+        <div style="padding:14px 20px;border-bottom:1px solid var(--border);background:rgba(99,102,241,0.04);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#4F46E5;">Read-only view</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Maintain partner profile, offices, and contacts from one managed workflow. JD mapping remains a separate operational action.</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-secondary);white-space:nowrap;">Partner master data</div>
+        </div>
+
+        <!-- Mapped JDs -->
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+          <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:12px;">Mapped Job Descriptions</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-navy">Senior Frontend Dev</span>
+            <span class="badge badge-navy">Data Engineer</span>
+            <span class="badge badge-navy">React Native Dev</span>
+            <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Map JD</button>
+          </div>
+        </div>
+
+        <!-- Offices -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Bangalore Office <span class="badge badge-navy" style="font-size:10.5px;">3 Contacts</span></div>
+            <div style="display:flex;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+          <div style="padding:0 20px 16px;">
+            <div class="contact-row">
+              <div class="avatar" style="width:30px;height:30px;font-size:10px;flex-shrink:0;">VR</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Venkat Rao</div><div style="font-size:12px;color:var(--text-muted);">Founder · venkat@talentbridge.in · +91 90001 11111</div></div>
+              <span class="badge badge-navy" style="font-size:10px;">Primary</span>
+              <span style="font-size:11px;color:var(--text-muted);font-weight:600;">Primary contact</span>
+            </div>
+            <div class="contact-row">
+              <div class="avatar" style="width:30px;height:30px;font-size:10px;flex-shrink:0;background:linear-gradient(135deg,#6366F1,#EA580C);">NP</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Nisha Pillai</div><div style="font-size:12px;color:var(--text-muted);">Sr. Recruiter · nisha@talentbridge.in · +91 80002 22222</div></div>
+              <span style="font-size:11px;color:var(--text-muted);">Managed in Partner</span>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Delhi Office <span class="badge badge-navy" style="font-size:10.5px;">2 Contacts</span></div>
+            <div style="display:flex;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

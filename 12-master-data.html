@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Master Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.tabs-scroll { display:flex; gap:2px; border-bottom:2px solid var(--border); margin-bottom:20px; overflow-x:auto; padding-bottom:0; }
+.tabs-scroll::-webkit-scrollbar { height:0; }
+.master-table-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+.inline-add { display:flex; gap:10px; padding:14px 16px; background:var(--surface-2); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Master Data</span></div><div class="header-title">Master Data</div></div>
+    <div class="header-actions">
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Master Data</h1><p>System-wide reference data used across all modules. Changes here affect the entire platform.</p></div>
+      <div class="page-header-right">
+        <button class="btn btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Export All</button>
+      </div>
+    </div>
+
+    <!-- Tabs (10 tabs) -->
+    <div class="tabs-scroll">
+      <div class="tab active">Industries</div>
+      <div class="tab">Currencies</div>
+      <div class="tab">Designations</div>
+      <div class="tab">Departments</div>
+      <div class="tab">Countries</div>
+      <div class="tab">States</div>
+      <div class="tab">Cities</div>
+      <div class="tab">Salutations</div>
+      <div class="tab">Timezones</div>
+      <div class="tab">Company Types</div>
+    </div>
+
+    <!-- Two-column layout for master data -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <!-- Industries table -->
+      <div class="master-table-card">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">Industries</div>
+            <div style="font-size:12px;color:var(--text-muted);">8 entries</div>
+          </div>
+          <div class="search-bar" style="min-width:180px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search..."></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Industry Name</th><th>Code</th><th style="text-align:right;">Actions</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-muted);">1</td><td style="font-weight:500;">Information Technology</td><td><span class="tag">IT</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">2</td><td style="font-weight:500;">Banking & Finance</td><td><span class="tag">BFSI</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">3</td><td style="font-weight:500;">Healthcare & Pharma</td><td><span class="tag">HCP</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">4</td><td style="font-weight:500;">Manufacturing</td><td><span class="tag">MFG</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">5</td><td style="font-weight:500;">E-Commerce & Retail</td><td><span class="tag">ECR</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">6</td><td style="font-weight:500;">Education & EdTech</td><td><span class="tag">EDU</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="inline-add">
+          <input class="input" placeholder="Industry name" style="flex:1;">
+          <input class="input" placeholder="Code" style="width:80px;">
+          <button class="btn btn-primary btn-sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button>
+        </div>
+      </div>
+
+      <!-- Designations table -->
+      <div class="master-table-card">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:700;color:var(--text-primary);">Designations</div><div style="font-size:12px;color:var(--text-muted);">12 entries</div></div>
+          <div class="search-bar" style="min-width:180px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search..."></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Designation</th><th>Level</th><th style="text-align:right;">Actions</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-muted);">1</td><td style="font-weight:500;">Software Engineer</td><td><span class="badge badge-info" style="font-size:10.5px;">L3</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">2</td><td style="font-weight:500;">Senior Software Engineer</td><td><span class="badge badge-info" style="font-size:10.5px;">L4</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">3</td><td style="font-weight:500;">Tech Lead</td><td><span class="badge badge-warning" style="font-size:10.5px;">L5</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">4</td><td style="font-weight:500;">Engineering Manager</td><td><span class="badge badge-warning" style="font-size:10.5px;">L6</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">5</td><td style="font-weight:500;">Director of Engineering</td><td><span class="badge badge-error" style="font-size:10.5px;">L7</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">6</td><td style="font-weight:500;">Product Manager</td><td><span class="badge badge-warning" style="font-size:10.5px;">L5</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="inline-add">
+          <input class="input" placeholder="Designation name" style="flex:1;">
+          <input class="input" placeholder="Level" style="width:80px;">
+          <button class="btn btn-primary btn-sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button>
+        </div>
+      </div>
+
+      <!-- Currencies table -->
+      <div class="master-table-card">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:700;color:var(--text-primary);">Currencies</div><div style="font-size:12px;color:var(--text-muted);">6 entries</div></div>
+          <div class="search-bar" style="min-width:180px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search..."></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Currency</th><th>Symbol</th><th>Code</th><th style="text-align:right;">Actions</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-muted);">1</td><td style="font-weight:500;">Indian Rupee</td><td>₹</td><td><span class="tag">INR</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">2</td><td style="font-weight:500;">US Dollar</td><td>$</td><td><span class="tag">USD</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">3</td><td style="font-weight:500;">Euro</td><td>€</td><td><span class="tag">EUR</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">4</td><td style="font-weight:500;">British Pound</td><td>£</td><td><span class="tag">GBP</span></td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="inline-add">
+          <input class="input" placeholder="Currency name" style="flex:1;">
+          <input class="input" placeholder="Symbol" style="width:70px;">
+          <input class="input" placeholder="Code" style="width:80px;">
+          <button class="btn btn-primary btn-sm">Add</button>
+        </div>
+      </div>
+
+      <!-- Departments table -->
+      <div class="master-table-card">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:700;color:var(--text-primary);">Departments</div><div style="font-size:12px;color:var(--text-muted);">7 entries</div></div>
+          <div class="search-bar" style="min-width:180px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search..."></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Department</th><th>Head Count</th><th style="text-align:right;">Actions</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-muted);">1</td><td style="font-weight:500;">Engineering</td><td style="color:var(--text-secondary);">—</td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">2</td><td style="font-weight:500;">Product Management</td><td style="color:var(--text-secondary);">—</td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">3</td><td style="font-weight:500;">Sales & Marketing</td><td style="color:var(--text-secondary);">—</td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">4</td><td style="font-weight:500;">Human Resources</td><td style="color:var(--text-secondary);">—</td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+            <tr><td style="color:var(--text-muted);">5</td><td style="font-weight:500;">Finance & Accounts</td><td style="color:var(--text-secondary);">—</td><td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="btn btn-ghost btn-xs">Edit</button><button class="btn btn-danger btn-xs">Del</button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="inline-add">
+          <input class="input" placeholder="Department name" style="flex:1;">
+          <button class="btn btn-primary btn-sm">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>

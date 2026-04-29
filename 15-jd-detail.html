@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — JD Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.detail-layout { display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
+.detail-sidebar { display:flex; flex-direction:column; gap:14px; position:sticky; top:24px; }
+
+/* Hero */
+.jd-hero { background:linear-gradient(135deg,var(--navy) 0%,#243a63 100%); border-radius:var(--radius-lg); padding:28px 32px; margin-bottom:22px; color:#fff; position:relative; overflow:hidden; }
+.jd-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:240px; height:240px; border-radius:50%; background:rgba(139,92,246,0.15); }
+.jd-hero::after { content:''; position:absolute; bottom:-80px; left:30%; width:280px; height:280px; border-radius:50%; background:rgba(99,102,241,0.1); }
+.jd-hero-inner { position:relative; z-index:1; }
+.jd-hero-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.jd-chip { display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:4px 12px; font-size:12px; font-weight:500; color:rgba(255,255,255,0.9); }
+.jd-hero-actions { display:flex; gap:8px; flex-shrink:0; }
+
+/* Tabs */
+.detail-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:18px; }
+.detail-tab { padding:10px 18px; font-size:13px; font-weight:600; color:var(--text-muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all .15s; background:none; border-top:none; border-left:none; border-right:none; }
+.detail-tab:hover { color:var(--text-primary); background:var(--surface-hover); border-radius:6px 6px 0 0; }
+.detail-tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Content */
+.section-block { margin-bottom:22px; }
+.section-block:last-child { margin-bottom:0; }
+.section-heading { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--text-muted); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+.body-text { font-size:14px; color:var(--text-secondary); line-height:1.75; }
+.resp-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.resp-list li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--text-secondary); line-height:1.6; }
+.resp-list li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gradient); display:inline-block; margin-top:8px; flex-shrink:0; }
+.skill-req { display:inline-flex; align-items:center; background:rgba(99,102,241,.1); border:1.5px solid rgba(99,102,241,.2); color:#6366F1; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:600; margin:3px; }
+.skill-nice { display:inline-flex; align-items:center; background:var(--surface-2); border:1.5px solid var(--border); color:var(--text-muted); border-radius:20px; padding:4px 12px; font-size:12px; font-weight:500; margin:3px; }
+
+/* Stage filter pills */
+.stage-filters { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+.stage-pill { padding:5px 14px; border-radius:20px; font-size:12px; font-weight:600; border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted); cursor:pointer; transition:all .12s; }
+.stage-pill.active, .stage-pill:hover { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+/* Activity timeline */
+.timeline { display:flex; flex-direction:column; gap:0; }
+.tl-item { display:flex; gap:14px; padding:12px 0; position:relative; }
+.tl-item:not(:last-child)::after { content:''; position:absolute; left:15px; top:36px; bottom:0; width:2px; background:repeating-linear-gradient(to bottom,var(--border) 0,var(--border) 4px,transparent 4px,transparent 8px); }
+.tl-dot { width:32px; height:32px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.tl-body { flex:1; }
+.tl-text { font-size:13px; color:var(--text-primary); line-height:1.5; }
+.tl-text strong { font-weight:600; }
+.tl-meta { font-size:11px; color:var(--text-muted); margin-top:3px; }
+
+/* Sidebar cards */
+.stat-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); }
+.stat-row:last-child { border-bottom:none; padding-bottom:0; }
+.stat-label { font-size:13px; color:var(--text-secondary); }
+.stat-val { font-size:15px; font-weight:800; color:var(--text-primary); }
+.meta-row { margin-bottom:12px; }
+.meta-row:last-child { margin-bottom:0; }
+.meta-key { font-size:11px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.meta-val { font-size:14px; font-weight:600; color:var(--text-primary); }
+
+/* Candidate score bar */
+.score-bar-wrap { display:flex; align-items:center; gap:8px; }
+.score-num { font-size:13px; font-weight:700; width:32px; }
+.score-num.high { color:var(--success); }
+.score-num.mid { color:#F59E0B; }
+.score-num.low { color:var(--error); }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item active" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Partners</a>
+      <a class="nav-item" href="11-trackers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="header-breadcrumb"><a href="05-jd-management.html" style="color:inherit;text-decoration:none;">Job Descriptions</a><span class="sep">/</span><span class="current">Senior Frontend Developer</span></div>
+      <div class="header-title">Job Description Detail</div>
+    </div>
+    <div class="header-actions">
+      <a href="05-jd-management.html" class="btn btn-ghost btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back to JDs</a>
+      <button class="btn btn-ghost btn-sm" onclick="location.href='modal-01-create-jd.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit JD</button>
+      <button class="btn btn-primary btn-sm" onclick="location.href='modal-03-upload-cv.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload CV</button>
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Hero Banner -->
+    <div class="jd-hero">
+      <div class="jd-hero-inner">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;">
+          <div style="flex:1;">
+            <span class="badge badge-success badge-dot" style="margin-bottom:10px;display:inline-flex;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;">Active</span>
+            <h1 style="font-size:28px;font-weight:900;letter-spacing:-0.5px;margin-bottom:6px;color:#fff;">Senior Frontend Developer</h1>
+            <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.7);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>TechCorp India Pvt Ltd
+              <span style="margin:0 4px;opacity:.4;">·</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India
+              <span style="margin:0 4px;opacity:.4;">·</span>Posted Apr 10, 2025
+            </div>
+            <div class="jd-hero-chips">
+              <span class="jd-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5–8 Years Exp.</span>
+              <span class="jd-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>₹18L – ₹28L PA</span>
+              <span class="jd-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Engineering</span>
+              <span class="jd-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Full-time · Permanent</span>
+            </div>
+          </div>
+          <!-- CV stats -->
+          <div style="display:flex;gap:20px;flex-shrink:0;">
+            <div style="text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;">
+              <div style="font-size:30px;font-weight:900;color:#fff;line-height:1;">32</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;">CVs Received</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">of 50 target</div>
+            </div>
+            <div style="text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;">
+              <div style="font-size:30px;font-weight:900;color:#6EE7B7;line-height:1;">73%</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;">Avg. Match</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">8 shortlisted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="detail-layout">
+
+      <!-- Left: Tabs + content -->
+      <div>
+        <div class="detail-tabs">
+          <button class="detail-tab active" onclick="switchTab('overview',this)">Overview</button>
+          <button class="detail-tab" onclick="switchTab('candidates',this)">Candidates <span style="background:rgba(99,102,241,.12);color:var(--red);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px;">32</span></button>
+          <button class="detail-tab" onclick="switchTab('activity',this)">Activity</button>
+        </div>
+
+        <!-- Tab: Overview -->
+        <div id="tab-overview" class="tab-panel active">
+          <div class="card">
+            <div class="card-body" style="padding:22px 24px;">
+
+              <div class="section-block">
+                <div class="section-heading">Role Overview</div>
+                <p class="body-text">We are looking for a highly skilled and motivated <strong>Senior Frontend Developer</strong> to join our growing engineering team at TechCorp India. You will be responsible for building and maintaining high-quality web applications serving millions of users — working closely with designers, backend engineers, and product managers to deliver exceptional user experiences.</p>
+              </div>
+
+              <div class="section-block">
+                <div class="section-heading">Key Responsibilities</div>
+                <ul class="resp-list">
+                  <li>Lead frontend architecture decisions and implement scalable, maintainable solutions using React and TypeScript</li>
+                  <li>Collaborate with UX designers to translate designs into pixel-perfect, responsive interfaces</li>
+                  <li>Mentor junior developers and conduct thorough code reviews</li>
+                  <li>Optimise application performance and ensure cross-browser compatibility</li>
+                  <li>Integrate with RESTful APIs and GraphQL endpoints built by the backend team</li>
+                  <li>Write unit and integration tests to maintain code quality above 80% coverage</li>
+                </ul>
+              </div>
+
+              <div class="section-block">
+                <div class="section-heading">Required Skills</div>
+                <div>
+                  <span class="skill-req">React 18+</span><span class="skill-req">TypeScript</span><span class="skill-req">Node.js</span><span class="skill-req">GraphQL</span><span class="skill-req">Tailwind CSS</span><span class="skill-req">Jest</span><span class="skill-req">Webpack</span><span class="skill-req">Git</span><span class="skill-req">REST APIs</span><span class="skill-req">Performance Optimization</span>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-heading">Good to Have</div>
+                <div>
+                  <span class="skill-nice">Next.js</span><span class="skill-nice">AWS</span><span class="skill-nice">Docker</span><span class="skill-nice">Storybook</span><span class="skill-nice">Figma</span><span class="skill-nice">CI/CD</span>
+                </div>
+              </div>
+
+              <div class="section-block" style="margin-bottom:0;">
+                <div class="section-heading">About the Company</div>
+                <div style="background:var(--surface-2);border-radius:var(--radius);padding:14px 16px;display:flex;gap:14px;align-items:flex-start;">
+                  <div style="width:40px;height:40px;border-radius:8px;background:var(--gradient);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:800;color:#fff;">TC</div>
+                  <div>
+                    <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">TechCorp India Pvt Ltd</div>
+                    <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">A leading product-first technology company building SaaS platforms for enterprise clients across India and Southeast Asia. Series B, 400+ employees, offices in Bangalore and Hyderabad.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Candidates -->
+        <div id="tab-candidates" class="tab-panel">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:12px;">
+              <div><div class="card-title">Matched Candidates</div><div class="card-subtitle">Ranked by AI match score · 32 total</div></div>
+              <button class="btn btn-primary btn-sm" onclick="location.href='modal-03-upload-cv.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg>Upload CV</button>
+            </div>
+            <div style="padding:0 16px 12px;">
+              <div class="stage-filters">
+                <span class="stage-pill active">All (32)</span>
+                <span class="stage-pill">Shortlisted (8)</span>
+                <span class="stage-pill">Interview (4)</span>
+                <span class="stage-pill">Offer (1)</span>
+                <span class="stage-pill">Rejected (5)</span>
+                <span class="stage-pill">Screening (14)</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>Candidate</th><th>Experience</th><th>Match Score</th><th>Key Skills</th><th>Stage</th><th>Applied</th><th style="text-align:right;">Actions</th>
+                </tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;">PR</div><div><div style="font-weight:600;font-size:13px;">Priya Ramesh</div><div style="font-size:12px;color:var(--text-muted);">priya@email.com</div></div></div></td>
+                    <td style="font-size:13px;color:var(--text-secondary);">6.5 yrs</td>
+                    <td>
+                      <div class="score-bar-wrap">
+                        <span class="score-num high">89%</span>
+                        <div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:89%;"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag" style="font-size:11px;">React</span> <span class="tag" style="font-size:11px;">TypeScript</span> <span class="tag" style="font-size:11px;">+5</span></td>
+                    <td><span class="badge badge-success badge-dot">Shortlisted</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 21</td>
+                    <td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;">
+                      <button class="btn btn-ghost btn-xs" onclick="location.href='16-candidate-detail.html'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg></button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;background:linear-gradient(135deg,#3B82F6,#6366F1);">MS</div><div><div style="font-weight:600;font-size:13px;">Mihir Shah</div><div style="font-size:12px;color:var(--text-muted);">mihir@email.com</div></div></div></td>
+                    <td style="font-size:13px;color:var(--text-secondary);">5 yrs</td>
+                    <td><div class="score-bar-wrap"><span class="score-num high">82%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:82%;"></div></div></div></td>
+                    <td><span class="tag" style="font-size:11px;">React</span> <span class="tag" style="font-size:11px;">Node.js</span> <span class="tag" style="font-size:11px;">+4</span></td>
+                    <td><span class="badge badge-info badge-dot">Interview</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 19</td>
+                    <td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;">
+                      <button class="btn btn-ghost btn-xs" onclick="location.href='16-candidate-detail.html'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg></button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;background:linear-gradient(135deg,#6366F1,#8B5CF6);">AV</div><div><div style="font-weight:600;font-size:13px;">Ananya Verma</div><div style="font-size:12px;color:var(--text-muted);">ananya@email.com</div></div></div></td>
+                    <td style="font-size:13px;color:var(--text-secondary);">7 yrs</td>
+                    <td><div class="score-bar-wrap"><span class="score-num mid">71%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:71%;background:#F59E0B;"></div></div></div></td>
+                    <td><span class="tag" style="font-size:11px;">Vue.js</span> <span class="tag" style="font-size:11px;">React</span> <span class="tag" style="font-size:11px;">+3</span></td>
+                    <td><span class="badge badge-warning badge-dot">Screening</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 18</td>
+                    <td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;">
+                      <button class="btn btn-ghost btn-xs" onclick="location.href='16-candidate-detail.html'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg></button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;background:linear-gradient(135deg,#10B981,#0D9488);">RK</div><div><div style="font-weight:600;font-size:13px;">Rahul Kulkarni</div><div style="font-size:12px;color:var(--text-muted);">rahul.k@email.com</div></div></div></td>
+                    <td style="font-size:13px;color:var(--text-secondary);">5.5 yrs</td>
+                    <td><div class="score-bar-wrap"><span class="score-num high">85%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:85%;"></div></div></div></td>
+                    <td><span class="tag" style="font-size:11px;">React</span> <span class="tag" style="font-size:11px;">GraphQL</span> <span class="tag" style="font-size:11px;">+4</span></td>
+                    <td><span class="badge badge-success badge-dot">Shortlisted</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 17</td>
+                    <td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;">
+                      <button class="btn btn-ghost btn-xs" onclick="location.href='16-candidate-detail.html'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg></button>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:9px;"><div class="avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;background:linear-gradient(135deg,#F59E0B,#EF4444);">ND</div><div><div style="font-weight:600;font-size:13px;">Neha Desai</div><div style="font-size:12px;color:var(--text-muted);">neha.d@email.com</div></div></div></td>
+                    <td style="font-size:13px;color:var(--text-secondary);">4 yrs</td>
+                    <td><div class="score-bar-wrap"><span class="score-num low">44%</span><div class="progress-bar" style="width:60px;"><div class="progress-fill" style="width:44%;background:#EF4444;"></div></div></div></td>
+                    <td><span class="tag" style="font-size:11px;">Angular</span> <span class="tag" style="font-size:11px;">React</span> <span class="tag" style="font-size:11px;">+2</span></td>
+                    <td><span class="badge badge-error badge-dot">Rejected</span></td>
+                    <td style="font-size:12px;color:var(--text-muted);">Apr 15</td>
+                    <td style="text-align:right;"><div style="display:flex;gap:4px;justify-content:flex-end;">
+                      <button class="btn btn-ghost btn-xs" onclick="location.href='16-candidate-detail.html'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="btn btn-ghost btn-xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;color:var(--text-muted);">Showing 5 of 32 candidates</span>
+              <a href="06-candidate-list.html" style="font-size:13px;color:var(--red);font-weight:600;text-decoration:none;">View all 32 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Activity -->
+        <div id="tab-activity" class="tab-panel">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Activity Timeline</div><div class="card-subtitle">All events for this job description</div></div>
+            <div class="card-body" style="padding:8px 20px 16px;">
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(16,185,129,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text"><strong>Priya Ramesh</strong> shortlisted by Rohit K.</div>
+                    <div class="tl-meta">Today · 2:14 PM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(99,102,241,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">New CV uploaded — <strong>Rahul Kulkarni</strong> · Match score 85%</div>
+                    <div class="tl-meta">Today · 11:42 AM</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(59,130,246,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text"><strong>Mihir Shah</strong> moved to Interview stage</div>
+                    <div class="tl-meta">Yesterday · 4:30 PM · by Priya S.</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(245,158,11,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">JD updated — salary range revised to ₹18L–₹28L</div>
+                    <div class="tl-meta">Apr 18 · 10:15 AM · by Arjun Rao</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(99,102,241,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">Partner <strong>TalentBridge</strong> mapped to this JD</div>
+                    <div class="tl-meta">Apr 12 · 2:00 PM · by Arjun Rao</div>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot" style="background:rgba(16,185,129,.15);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+                  <div class="tl-body">
+                    <div class="tl-text">JD published — <strong>Senior Frontend Developer</strong></div>
+                    <div class="tl-meta">Apr 10 · 9:00 AM · by Arjun Rao</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="detail-sidebar">
+
+        <!-- Quick Stats -->
+        <div class="card" style="border-top:3px solid var(--primary);">
+          <div class="card-header" style="padding-bottom:10px;"><div class="card-title">Quick Stats</div></div>
+          <div class="card-body" style="padding:0 16px 14px;">
+            <div class="stat-row"><span class="stat-label">Total CVs</span><span class="stat-val">32 <span style="font-size:12px;font-weight:400;color:var(--text-muted);">/ 50</span></span></div>
+            <div class="stat-row"><span class="stat-label">Avg. Match Score</span><span class="stat-val" style="color:var(--success);">73%</span></div>
+            <div class="stat-row"><span class="stat-label">Shortlisted</span><span class="stat-val">8</span></div>
+            <div class="stat-row"><span class="stat-label">In Interview</span><span class="stat-val">4</span></div>
+            <div class="stat-row"><span class="stat-label">Offer Stage</span><span class="stat-val">1</span></div>
+            <div class="stat-row"><span class="stat-label">Rejected</span><span class="stat-val" style="color:var(--error);">5</span></div>
+          </div>
+        </div>
+
+        <!-- JD Details -->
+        <div class="card">
+          <div class="card-header" style="padding-bottom:10px;"><div class="card-title">JD Details</div></div>
+          <div class="card-body" style="padding:0 16px 14px;">
+            <div class="meta-row">
+              <div class="meta-key">Department</div>
+              <div class="meta-val">Engineering — Frontend</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Hiring Manager</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px;"><div class="avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0;">RK</div><span style="font-size:14px;font-weight:600;color:var(--text-primary);">Rajan Krishnamurthy</span></div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Employment Type</div>
+              <div class="meta-val">Full-time · Permanent</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Posted Date</div>
+              <div class="meta-val">April 10, 2025</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-key">Deadline</div>
+              <div class="meta-val" style="color:#F59E0B;">May 15, 2025</div>
+            </div>
+            <div class="meta-row" style="margin-bottom:0;">
+              <div class="meta-key">Mapped Partners</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+                <span class="tag" style="font-size:11px;">TalentBridge</span>
+                <span class="tag" style="font-size:11px;">InnoRecruit</span>
+                <button class="btn btn-ghost" style="padding:2px 8px;font-size:11px;height:auto;" onclick="location.href='modal-14-map-partners.html'">+ Map</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card">
+          <div class="card-body" style="padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-primary" style="justify-content:center;" onclick="location.href='modal-03-upload-cv.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg>Upload New CV</button>
+            <button class="btn btn-ghost" style="justify-content:center;" onclick="location.href='modal-01-create-jd.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Job Description</button>
+            <button class="btn btn-ghost" style="justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Export Report</button>
+            <div style="height:1px;background:var(--border);margin:2px 0;"></div>
+            <button class="btn btn-danger" style="justify-content:center;" onclick="location.href='modal-16-close-jd-confirm.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>Close Job Description</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.detail-tab').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

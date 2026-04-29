@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Partner Onboarding Complete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; margin:0; background:var(--bg); }
+.ob-topbar { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border); height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 40px; }
+.ob-logo { display:flex; align-items:center; gap:10px; }
+.ob-logo-name { font-size:15px; font-weight:700; color:var(--navy); }
+.ob-avatar { width:30px; height:30px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; flex-shrink:0; }
+
+.complete-body { min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+
+.complete-card { background:var(--surface); border-radius:20px; border:1px solid var(--border); box-shadow:0 8px 40px rgba(0,0,0,0.08); width:520px; padding:44px 40px; text-align:center; }
+
+@keyframes scale-in { from { transform:scale(0.6); opacity:0; } to { transform:scale(1); opacity:1; } }
+@keyframes fade-up { from { transform:translateY(16px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+.success-circle { width:84px; height:84px; border-radius:50%; background:rgba(16,185,129,0.1); border:2px solid rgba(16,185,129,0.25); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; animation:scale-in 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.complete-title { font-size:24px; font-weight:800; color:var(--text-primary); letter-spacing:-0.4px; animation:fade-up 0.4s ease 0.1s both; }
+.complete-sub { font-size:14px; color:var(--text-muted); margin-top:8px; line-height:1.6; animation:fade-up 0.4s ease 0.15s both; }
+.complete-sub strong { color:var(--text-primary); font-weight:700; }
+
+.status-list { display:flex; flex-direction:column; gap:12px; text-align:left; margin:24px 0; animation:fade-up 0.4s ease 0.2s both; }
+.status-row { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.status-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.status-label { font-size:13.5px; font-weight:600; color:var(--text-primary); flex:1; }
+.status-desc { font-size:11.5px; color:var(--text-muted); margin-top:2px; }
+
+.complete-actions { animation:fade-up 0.4s ease 0.25s both; }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="ob-topbar">
+  <div class="ob-logo">
+    <img src="logo-2048x690.png" alt="DeUS ATS" style="height:32px;width:auto;opacity:0.9;">
+    <span class="ob-logo-name">DeUS ATS</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);">
+    <div class="ob-avatar">TB</div>
+    <span style="font-size:12.5px;font-weight:600;color:var(--text-primary);">TalentBridge Consulting</span>
+  </div>
+</div>
+
+<!-- Completion card -->
+<div class="complete-body">
+  <div class="complete-card">
+
+    <!-- Success icon -->
+    <div class="success-circle">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+
+    <div class="complete-title">Application Submitted!</div>
+    <div class="complete-sub">
+      Welcome to the DeUS ATS partner network,<br>
+      <strong>TalentBridge Consulting.</strong>
+    </div>
+
+    <!-- Status list -->
+    <div class="status-list">
+
+      <div class="status-row">
+        <div class="status-icon" style="background:rgba(16,185,129,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div class="status-label">Application Received</div>
+          <div class="status-desc">Your details have been saved successfully</div>
+        </div>
+        <span class="badge badge-success">Done</span>
+      </div>
+
+      <div class="status-row">
+        <div class="status-icon" style="background:rgba(245,158,11,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div class="status-label">KYC Document Review</div>
+          <div class="status-desc">Our team will verify your documents</div>
+        </div>
+        <span class="badge badge-warning">1–2 business days</span>
+      </div>
+
+      <div class="status-row">
+        <div class="status-icon" style="background:rgba(148,163,184,0.12);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div class="status-label">Account Activation</div>
+          <div class="status-desc">Access granted after KYC approval</div>
+        </div>
+        <span class="badge badge-neutral">Pending KYC</span>
+      </div>
+
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:0 0 24px;">
+
+    <div class="complete-actions">
+      <button class="btn btn-primary btn-dashboard" style="width:100%;justify-content:center;padding:13px;font-size:14px;display:flex;align-items:center;gap:8px;">
+        Go to Dashboard
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center;padding:11px;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download confirmation PDF
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="_interactions.js"></script>
+</body>
+</html>

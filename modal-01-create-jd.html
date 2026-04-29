@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Create Job Description</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.bg-dim { position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:100; backdrop-filter:blur(6px); }
+.modal { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:200;
+  background:var(--surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg);
+  width:700px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; }
+.modal-header { padding:22px 28px 18px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; flex-shrink:0; }
+.modal-title { font-size:18px; font-weight:800; color:var(--text-primary); letter-spacing:-0.3px; }
+.modal-sub { font-size:12px; color:var(--text-muted); margin-top:3px; }
+.modal-body { padding:24px 28px; overflow-y:auto; display:flex; flex-direction:column; gap:18px; }
+.modal-footer { padding:16px 28px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px; flex-shrink:0; background:var(--surface-2); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.textarea { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:14px; color:var(--text-primary); background:var(--surface); outline:none; resize:vertical; font-family:inherit; line-height:1.6; }
+.textarea:focus { border-color:var(--navy); }
+.upload-zone { border:2px dashed var(--border); border-radius:var(--radius); padding:28px; text-align:center; cursor:pointer; background:var(--surface-2); transition:all .15s; }
+.upload-zone:hover { border-color:var(--navy); background:rgba(27,43,75,0.04); }
+.step-indicator { display:flex; align-items:center; gap:0; margin-bottom:4px; }
+.step { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-muted); }
+.step.active { color:var(--primary); }
+.step.done { color:var(--success); }
+.step-num { width:24px; height:24px; border-radius:50%; border:2px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; flex-shrink:0; }
+.step.active .step-num { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(99,102,241,0.2); }
+.step.done .step-num { background:var(--success); color:#fff; border-color:var(--success); }
+.step-line { width:32px; height:2px; background:var(--border); margin:0 4px; }
+.step-line.done { background:var(--success); }
+.skills-wrap { display:flex; flex-wrap:wrap; gap:6px; padding:8px; border:1.5px solid var(--border); border-radius:var(--radius-sm); min-height:42px; cursor:text; }
+.skill-tag { display:inline-flex; align-items:center; gap:5px; background:rgba(27,43,75,0.08); color:var(--navy); border:1px solid rgba(27,43,75,0.15); padding:3px 9px; border-radius:var(--radius-full); font-size:12px; font-weight:600; }
+.skill-tag span { cursor:pointer; color:var(--text-muted); font-size:14px; line-height:1; }
+.section-divider { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); padding:2px 0 8px 10px; border-bottom:1px solid var(--border); border-left:3px solid var(--primary); margin-left:-1px; }
+.jd-tabs { display:flex; border:1.5px solid var(--border); border-radius:var(--radius-sm); min-height:42px; margin-bottom:14px; }
+.jd-tab { flex:1; padding:9px 16px; font-size:13px; font-weight:600; color:var(--text-muted); background:var(--surface-2); border:none; cursor:pointer; transition:all .15s; display:flex; align-items:center; justify-content:center; gap:7px; }
+.jd-tab:first-child { border-right:1.5px solid var(--border); border-radius:calc(var(--radius-sm) - 2px) 0 0 calc(var(--radius-sm) - 2px); }
+.jd-tab:last-child { border-radius:0 calc(var(--radius-sm) - 2px) calc(var(--radius-sm) - 2px) 0; }
+.jd-tab.active { background:var(--surface); color:var(--text-primary); }
+/* panel visibility controlled via inline style.display in JS */
+</style>
+</head>
+<body style="width:1440px;margin:0;background:var(--bg);">
+
+<!-- Dimmed background (JD management page) -->
+<div style="position:fixed;inset:0;background:var(--bg);z-index:0;">
+  <!-- Sidebar stub -->
+  <div style="position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--navy);z-index:1;"></div>
+  <!-- Header stub -->
+  <div style="position:fixed;left:240px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid var(--border);z-index:1;display:flex;align-items:center;padding:0 28px;gap:12px;">
+    <div style="font-size:17px;font-weight:700;color:var(--text-primary);">Job Descriptions</div>
+    <div style="margin-left:auto;display:flex;gap:10px;">
+      <div style="width:100px;height:34px;border-radius:6px;border:1.5px solid var(--navy);"></div>
+      <div style="width:120px;height:34px;border-radius:6px;background:var(--gradient);"></div>
+    </div>
+  </div>
+  <!-- Page content stub -->
+  <div style="position:fixed;left:240px;right:0;top:64px;bottom:0;padding:28px;z-index:1;opacity:0.3;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="height:200px;border-radius:14px;background:#fff;border:1px solid var(--border);"></div>
+      <div style="height:200px;border-radius:14px;background:#fff;border:1px solid var(--border);"></div>
+      <div style="height:200px;border-radius:14px;background:#fff;border:1px solid var(--border);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay dim -->
+<div class="bg-dim"></div>
+
+<!-- Modal -->
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">Create Job Description</div>
+      <div class="modal-sub">Fill in the details below to publish a new job opening</div>
+    </div>
+    <!-- Step indicator -->
+    <div style="display:flex;align-items:center;gap:0;margin-right:20px;">
+      <div class="step done"><div class="step-num">✓</div><span>Basics</span></div>
+      <div class="step-line done"></div>
+      <div class="step active"><div class="step-num">2</div><span>Description</span></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">3</div><span>Skills</span></div>
+    </div>
+    <button style="background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="modal-body">
+
+    <!-- Section: Job Description — TAB SWITCH (comes first) -->
+    <div class="section-divider">Job Description <span style="color:var(--red);font-weight:700;">*</span></div>
+
+    <div class="jd-tabs">
+      <button class="jd-tab active" id="tab-upload" onclick="switchJDTab('upload')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Document
+      </button>
+      <button class="jd-tab" id="tab-paste" onclick="switchJDTab('paste')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/></svg>
+        Paste Text
+      </button>
+    </div>
+
+    <!-- Panel: Upload Document (active by default) -->
+    <div id="panel-upload" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="upload-zone">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="margin:0 auto 12px;display:block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:5px;">Drop your JD document here</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">PDF or DOCX · Max 10 MB</div>
+        <button class="btn btn-ghost btn-sm" style="margin:0 auto;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Browse files
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel: Paste Text -->
+    <div id="panel-paste" style="display:none;flex-direction:column;gap:10px;">
+      <div class="input-group">
+        <label class="label">Paste or type the full job description</label>
+        <textarea class="textarea" rows="8" placeholder="Paste the job description here...">We are looking for a highly skilled Senior Frontend Developer to join our growing engineering team. You will be responsible for building and maintaining high-quality web applications that serve millions of users, working closely with designers and backend engineers to deliver exceptional user experiences.</textarea>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:2px;">
+        <span style="font-size:11px;color:var(--text-muted);">Skills and requirements will be parsed automatically.</span>
+        <button class="btn btn-ghost btn-sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Auto-parse
+        </button>
+      </div>
+    </div>
+
+    <!-- Section: Basic Information -->
+    <div class="section-divider" style="margin-top:4px;">Basic Information</div>
+    <div class="form-row">
+      <div class="input-group">
+        <label class="label">Job Title <span style="color:var(--red);">*</span></label>
+        <input class="input" value="Senior Frontend Developer" placeholder="e.g. Senior Frontend Developer">
+      </div>
+      <div class="input-group">
+        <label class="label">Department</label>
+        <select class="input" style="padding-right:30px;cursor:pointer;">
+          <option selected>Engineering</option>
+          <option>Product</option><option>Sales</option><option>HR</option><option>Design</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label class="label">Customer / Company <span style="color:var(--red);">*</span></label>
+        <select class="input" style="padding-right:30px;cursor:pointer;">
+          <option selected>TechCorp India Pvt Ltd</option>
+          <option>DataSynth Analytics</option><option>Nexus Product Labs</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="label">Location</label>
+        <input class="input" value="Bangalore, India" placeholder="e.g. Bangalore / Remote / Hybrid">
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="input-group">
+        <label class="label">Min. Experience</label>
+        <div style="position:relative;">
+          <input class="input" value="5" style="padding-right:44px;">
+          <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-muted);">yrs</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="label">Max. Experience</label>
+        <div style="position:relative;">
+          <input class="input" value="8" style="padding-right:44px;">
+          <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-muted);">yrs</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="label">Employment Type</label>
+        <select class="input" style="padding-right:30px;cursor:pointer;">
+          <option selected>Full-time</option><option>Contract</option><option>Part-time</option><option>Internship</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label class="label">Min. Salary (LPA)</label>
+        <div style="position:relative;">
+          <input class="input" value="18" style="padding-left:26px;">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-muted);">₹</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="label">Max. Salary (LPA)</label>
+        <div style="position:relative;">
+          <input class="input" value="28" style="padding-left:26px;">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-muted);">₹</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: Required Skills -->
+    <div class="section-divider" style="margin-top:4px;">Required Skills <span style="color:var(--red);font-weight:700;">*</span></div>
+    <div class="input-group">
+      <label class="label">Skills <span style="font-size:11px;font-weight:400;color:var(--text-muted);">(type and press Enter to add)</span></label>
+      <div class="skills-wrap">
+        <span class="skill-tag">React <span>×</span></span>
+        <span class="skill-tag">TypeScript <span>×</span></span>
+        <span class="skill-tag">Node.js <span>×</span></span>
+        <span class="skill-tag">GraphQL <span>×</span></span>
+        <span class="skill-tag">Tailwind CSS <span>×</span></span>
+        <span class="skill-tag">Jest <span>×</span></span>
+        <input style="border:none;outline:none;font-size:13px;min-width:120px;background:transparent;" placeholder="Add skill...">
+      </div>
+    </div>
+
+    <!-- Section: Good to Have Skills -->
+    <div class="section-divider" style="margin-top:4px;">Good to Have Skills</div>
+    <div class="input-group">
+      <label class="label">Skills <span style="font-size:11px;font-weight:400;color:var(--text-muted);">(type and press Enter to add)</span></label>
+      <div class="skills-wrap">
+        <span class="skill-tag">Docker <span>×</span></span>
+        <span class="skill-tag">AWS <span>×</span></span>
+        <span class="skill-tag">Redis <span>×</span></span>
+        <input style="border:none;outline:none;font-size:13px;min-width:120px;background:transparent;" placeholder="Add skill...">
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-ghost">Cancel</button>
+    <button class="btn btn-ghost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v13a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save as Draft</button>
+    <button class="btn btn-primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Publish JD</button>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+<script>
+function switchJDTab(tab) {
+  document.getElementById('tab-upload').classList.toggle('active', tab === 'upload');
+  document.getElementById('tab-paste').classList.toggle('active', tab === 'paste');
+  document.getElementById('panel-upload').style.display = tab === 'upload' ? 'flex' : 'none';
+  document.getElementById('panel-paste').style.display = tab === 'paste' ? 'flex' : 'none';
+}
+</script>
+</body>
+</html>

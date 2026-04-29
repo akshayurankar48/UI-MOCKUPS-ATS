@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Partner Onboarding: Contracting &amp; Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+body { width:1440px; margin:0; background:var(--bg); }
+.ob-topbar { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border); height:72px; display:flex; align-items:center; padding:0 40px; }
+.ob-topbar-left { display:flex; align-items:center; gap:10px; flex-shrink:0; min-width:200px; }
+.ob-topbar-center { flex:1; display:flex; justify-content:center; padding:0 20px; }
+.ob-topbar-right { display:flex; align-items:center; gap:10px; flex-shrink:0; justify-content:flex-end; min-width:200px; }
+.ob-logo-name { font-size:15px; font-weight:700; color:var(--navy); }
+.ob-avatar { width:30px; height:30px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; flex-shrink:0; }
+.ob-step-track { display:flex; align-items:center; width:100%; max-width:560px; }
+.ob-step-num { width:34px; height:34px; border-radius:50%; border:2px solid var(--border-strong); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--text-muted); flex-shrink:0; background:#fff; transition:all .2s; }
+.ob-step-num.active { border-color:var(--primary); color:var(--primary); box-shadow:0 0 0 4px rgba(99,102,241,0.1); background:#fff; }
+.ob-step-num.done { border-color:var(--success); background:var(--success); color:#fff; }
+.ob-step-line { flex:1; height:2px; background:var(--border); }
+.ob-step-line.done { background:var(--success); }
+.ob-content { background:var(--bg); padding:32px 40px; min-height:calc(100vh - 72px); display:flex; flex-direction:column; align-items:center; }
+.ob-card { background:var(--surface); border-radius:14px; border:1px solid var(--border); box-shadow:0 1px 2px rgba(0,0,0,0.06); width:100%; max-width:820px; padding:28px; }
+.ob-card-header { margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; }
+.ob-card-title { font-size:17px; font-weight:800; color:var(--text-primary); letter-spacing:-0.3px; }
+.ob-card-sub { font-size:12.5px; color:var(--text-muted); margin-top:4px; }
+.ob-card-body { display:flex; flex-direction:column; gap:20px; }
+.ob-card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:20px; border-top:1px solid var(--border); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.section-divider { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); padding:2px 0 8px 10px; border-bottom:1px solid var(--border); border-left:3px solid var(--primary); }
+.required-star { color:var(--red); }
+.toggle-row { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:rgba(27,43,75,0.04); border:1.5px solid rgba(27,43,75,0.12); border-radius:var(--radius); }
+.toggle { position:relative; width:42px; height:22px; flex-shrink:0; }
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-slider { position:absolute; inset:0; background:#CBD5E1; border-radius:11px; transition:.3s; cursor:pointer; }
+.toggle-slider::before { content:''; position:absolute; height:16px; width:16px; left:3px; bottom:3px; background:white; border-radius:50%; transition:.3s; }
+.toggle input:checked + .toggle-slider { background:var(--navy); }
+.toggle input:checked + .toggle-slider::before { transform:translateX(20px); }
+.summary-box { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+.summary-grid { display:grid; grid-template-columns:120px 1fr; gap:10px 16px; font-size:13px; }
+.summary-label { color:var(--text-muted); font-weight:600; }
+.checkbox-row { display:flex; align-items:flex-start; gap:10px; }
+.checkbox-row input[type=checkbox] { width:15px; height:15px; accent-color:var(--navy); cursor:pointer; flex-shrink:0; margin-top:2px; }
+.checkbox-row label { font-size:13px; color:var(--text-secondary); cursor:pointer; line-height:1.55; }
+.checkbox-row a { color:var(--primary); text-decoration:none; font-weight:600; }
+.checkbox-row a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<!-- Top bar with integrated step track -->
+<div class="ob-topbar">
+  <div class="ob-topbar-left">
+    <img src="logo-2048x690.png" alt="DeUS ATS" style="height:32px;width:auto;opacity:0.9;">
+    <span class="ob-logo-name">DeUS ATS</span>
+  </div>
+  <div class="ob-topbar-center">
+    <div class="ob-step-track">
+      <div class="ob-step-num done">✓</div>
+      <div class="ob-step-line done"></div>
+      <div class="ob-step-num done">✓</div>
+      <div class="ob-step-line done"></div>
+      <div class="ob-step-num done">✓</div>
+      <div class="ob-step-line done"></div>
+      <div class="ob-step-num active">4</div>
+    </div>
+  </div>
+  <div class="ob-topbar-right">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);">
+      <div class="ob-avatar">TB</div>
+      <span style="font-size:12.5px;font-weight:600;color:var(--text-primary);">TalentBridge Consulting</span>
+    </div>
+    <button class="btn btn-ghost btn-sm btn-save-exit">Save &amp; Exit</button>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="ob-content">
+  <div class="ob-card">
+
+    <div class="ob-card-header">
+      <div>
+        <div class="ob-card-title">Contracting &amp; Review</div>
+        <div class="ob-card-sub">Last step — finalize your commercial terms and review your full application before submission</div>
+      </div>
+      <span class="badge badge-navy" style="margin-top:2px;">Step 4 of 4</span>
+    </div>
+
+    <div class="ob-card-body">
+
+      <!-- Commercial Terms -->
+      <div class="section-divider">Commercial Terms</div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="label">Default Commission % <span class="required-star">*</span></label>
+          <div style="position:relative;">
+            <input class="input" value="8.5" placeholder="e.g. 8.5" style="padding-right:32px;">
+            <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--text-muted);">%</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="label">Replacement Guarantee Period <span class="required-star">*</span></label>
+          <select class="input" style="padding-right:30px;cursor:pointer;">
+            <option>30 days</option>
+            <option selected>60 days</option>
+            <option>90 days</option>
+            <option>120 days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="label">Payment Terms <span class="required-star">*</span></label>
+          <select class="input" style="padding-right:30px;cursor:pointer;">
+            <option>Net 15</option>
+            <option selected>Net 30</option>
+            <option>Net 45</option>
+            <option>Net 60</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="label">Preferred Currency</label>
+          <select class="input" style="padding-right:30px;cursor:pointer;">
+            <option selected>INR — Indian Rupee</option>
+            <option>USD — US Dollar</option>
+            <option>EUR — Euro</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Agreement -->
+      <div class="section-divider" style="margin-top:4px;">Partnership Agreement</div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);margin-bottom:3px;">Sign digitally via email</div>
+          <div style="font-size:12px;color:var(--text-muted);">We'll send a digital signature request to your registered email after submission</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);padding:8px 0 0 2px;display:flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        A digital signature request will be sent to <strong style="color:var(--text-primary);">venkat@talentbridge.in</strong> after submission.
+      </div>
+
+      <!-- Application Summary -->
+      <div class="section-divider" style="margin-top:4px;">Application Summary</div>
+
+      <div class="summary-box">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:14px;">Review before you submit</div>
+        <div class="summary-grid">
+          <span class="summary-label">Company</span>
+          <span>TalentBridge Consulting · Recruitment Agency · Bangalore · Est. 2018</span>
+
+          <span class="summary-label">KYC Status</span>
+          <span style="color:var(--success);font-weight:600;display:flex;align-items:center;gap:12px;">
+            <span>GST ✓</span><span>PAN ✓</span><span style="color:var(--warning);">Incorporation — Pending</span>
+          </span>
+
+          <span class="summary-label">Specialization</span>
+          <span>IT, BFSI · Bangalore, Mumbai, Pune · FTE 8.5% · 6 roles</span>
+
+          <span class="summary-label">Contracting</span>
+          <span>Commission 8.5% · Net 30 · 60-day guarantee · Digital sign</span>
+        </div>
+      </div>
+
+      <!-- Declaration -->
+      <div style="background:rgba(27,43,75,0.03);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;">
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" checked>
+          <label for="terms">
+            I agree to the <a href="#">DeUS ATS Partner Terms &amp; Conditions</a> and
+            <a href="#">Privacy Policy</a>. I understand that my application will be reviewed by the DeUS team
+            and I will be notified within 1–2 business days.
+          </label>
+        </div>
+      </div>
+
+    </div><!-- /ob-card-body -->
+
+    <div class="ob-card-footer">
+      <button class="btn btn-ghost btn-back" style="display:flex;align-items:center;gap:7px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
+      <button class="btn btn-primary btn-submit" style="display:flex;align-items:center;gap:8px;padding:11px 20px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Submit Application
+      </button>
+    </div>
+
+  </div><!-- /ob-card -->
+</div>
+
+<script src="_interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1440">
+<title>DeUS ATS — Trackers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.kanban-board { display:flex; gap:12px; overflow-x:auto; padding-bottom:16px; min-height:calc(100vh - 260px); }
+.kanban-col { flex:0 0 185px; display:flex; flex-direction:column; gap:0; }
+.kanban-col-header { border-radius:var(--radius) var(--radius) 0 0; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.kanban-col-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; }
+.kanban-col-count { font-size:11px; font-weight:700; padding:2px 7px; border-radius:var(--radius-full); }
+.kanban-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:12px; margin-bottom:8px; cursor:pointer; transition:box-shadow .15s, border-color .15s; }
+.kanban-card:hover { box-shadow:var(--shadow-sm); border-color:var(--border-strong); }
+.kanban-card-name { font-size:13px; font-weight:700; color:var(--text-primary); margin-bottom:3px; }
+.kanban-card-role { font-size:12px; color:var(--text-muted); }
+.kanban-card-meta { display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+.kanban-card-exp { font-size:12px; color:var(--text-muted); }
+.kanban-card-score { font-size:11px; font-weight:700; padding:2px 6px; border-radius:var(--radius-full); }
+.score-green { background:rgba(16,185,129,0.1); color:var(--success); }
+.score-yellow { background:rgba(245,158,11,0.1); color:var(--warning); }
+.score-blue { background:rgba(79,70,229,0.1); color:#4F46E5; }
+.col-blue .kanban-col-header { background:rgba(59,130,246,0.08); }
+.col-blue .kanban-col-title { color:#1D4ED8; }
+.col-blue .kanban-col-count { background:rgba(59,130,246,0.15); color:#1D4ED8; }
+.col-indigo .kanban-col-header { background:rgba(99,102,241,0.08); }
+.col-indigo .kanban-col-title { color:#4338CA; }
+.col-indigo .kanban-col-count { background:rgba(99,102,241,0.15); color:#4338CA; }
+.col-amber .kanban-col-header { background:rgba(245,158,11,0.08); }
+.col-amber .kanban-col-title { color:#B45309; }
+.col-amber .kanban-col-count { background:rgba(245,158,11,0.15); color:#B45309; }
+.col-emerald .kanban-col-header { background:rgba(16,185,129,0.08); }
+.col-emerald .kanban-col-title { color:#065F46; }
+.col-emerald .kanban-col-count { background:rgba(16,185,129,0.15); color:#065F46; }
+.col-purple .kanban-col-header { background:rgba(139,92,246,0.08); }
+.col-purple .kanban-col-title { color:#6D28D9; }
+.col-purple .kanban-col-count { background:rgba(139,92,246,0.15); color:#6D28D9; }
+.col-joined .kanban-col-header { background:rgba(6,78,59,0.08); }
+.col-joined .kanban-col-title { color:#064E3B; }
+.col-joined .kanban-col-count { background:rgba(6,78,59,0.15); color:#064E3B; }
+.col-rose .kanban-col-header { background:rgba(244,63,94,0.08); }
+.col-rose .kanban-col-title { color:#BE123C; }
+.col-rose .kanban-col-count { background:rgba(244,63,94,0.15); color:#BE123C; }
+</style>
+</head>
+<body>
+<div class="app" style="width:1440px;">
+  <div class="sidebar">
+    <div class="sidebar-logo" style="padding:14px 22px 12px;border-bottom:1px solid rgba(255,255,255,0.08);"><img src="logo-2048x690.png" alt="DeUS ATS" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:0.9;display:block;"></div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="04-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-item" href="05-jd-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Job Descriptions<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="06-candidate-list.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidates<span class="nav-badge">48</span></a>
+      <div class="sidebar-section-label">Resources</div>
+      <a class="nav-item" href="07-templates.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Templates</a>
+      <a class="nav-item" href="09-customers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Company</a>
+      <a class="nav-item" href="10-partners.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Partners</a>
+      <a class="nav-item active" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Trackers</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a class="nav-item" href="12-master-data.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Master Data</a>
+      <a class="nav-item" href="13-admin-hub.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Hub</a>
+      <a class="nav-item" href="14-user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>User Management</a>
+    </div>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">AR</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Rao</div><div class="sidebar-user-role">Administrator</div></div></div></div>
+  </div>
+
+  <div class="header">
+    <div><div class="header-breadcrumb"><span>DeUS ATS</span><span class="sep">/</span><span class="current">Trackers</span></div><div class="header-title">Trackers</div></div>
+    <div class="header-actions">
+      <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="avatar avatar-lg">AR</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-header-left"><h1>Trackers</h1><p>Drag candidates across pipeline stages to track hiring progress.</p></div>
+    </div>
+
+    <div class="tabs" style="margin-bottom:16px;">
+      <div class="tab active">Pipeline Board</div>
+      <div class="tab">Profile Tracking</div>
+    </div>
+
+    <!-- Search & filter -->
+    <div class="filter-bar" style="margin-bottom:20px;">
+      <div class="search-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search candidate..."></div>
+      <select class="select"><option>Filter by Job: all</option><option>Senior Frontend Developer</option><option>Data Engineer</option><option>Product Manager</option><option>Backend Developer</option></select>
+    </div>
+
+    <!-- Kanban board -->
+    <div class="kanban-board">
+
+      <!-- SCREENING -->
+      <div class="kanban-col col-blue">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Screening</span>
+          <span class="kanban-col-count">4</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;">AM</div>
+            <div class="kanban-card-name">Arjun Mehta</div>
+          </div>
+          <div class="kanban-card-role">Frontend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">6 yrs</span>
+            <span class="kanban-card-score score-green">80%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#8B5CF6,#6366F1);flex-shrink:0;">SN</div>
+            <div class="kanban-card-name">Sana Nawaz</div>
+          </div>
+          <div class="kanban-card-role">Product Manager</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">4 yrs</span>
+            <span class="kanban-card-score score-yellow">65%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#F59E0B,#D97706);flex-shrink:0;">VK</div>
+            <div class="kanban-card-name">Varun Kapoor</div>
+          </div>
+          <div class="kanban-card-role">Data Engineer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">3 yrs</span>
+            <span class="kanban-card-score score-blue">72%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#10B981,#059669);flex-shrink:0;">DP</div>
+            <div class="kanban-card-name">Divya Pillai</div>
+          </div>
+          <div class="kanban-card-role">Backend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">5 yrs</span>
+            <span class="kanban-card-score score-green">78%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNICAL INTERVIEW -->
+      <div class="kanban-col col-indigo">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Technical</span>
+          <span class="kanban-col-count">3</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#3B82F6,#6366F1);flex-shrink:0;">PR</div>
+            <div class="kanban-card-name">Priya Ramesh</div>
+          </div>
+          <div class="kanban-card-role">Frontend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">7 yrs</span>
+            <span class="kanban-card-score score-green">85%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#EF4444,#DC2626);flex-shrink:0;">RS</div>
+            <div class="kanban-card-name">Rajan Sharma</div>
+          </div>
+          <div class="kanban-card-role">Data Engineer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">4 yrs</span>
+            <span class="kanban-card-score score-yellow">69%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#6366F1,#8B5CF6);flex-shrink:0;">NK</div>
+            <div class="kanban-card-name">Neha Kumar</div>
+          </div>
+          <div class="kanban-card-role">Backend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">6 yrs</span>
+            <span class="kanban-card-score score-green">82%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANAGERIAL INTERVIEW -->
+      <div class="kanban-col col-amber">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Managerial</span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#F59E0B,#EA580C);flex-shrink:0;">SM</div>
+            <div class="kanban-card-name">Sneha Mehta</div>
+          </div>
+          <div class="kanban-card-role">Product Manager</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">8 yrs</span>
+            <span class="kanban-card-score score-green">88%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#EC4899,#DB2777);flex-shrink:0;">RV</div>
+            <div class="kanban-card-name">Rohit Verma</div>
+          </div>
+          <div class="kanban-card-role">Backend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">5 yrs</span>
+            <span class="kanban-card-score score-blue">74%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HR ROUND -->
+      <div class="kanban-col col-emerald">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">HR Round</span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#10B981,#34D399);flex-shrink:0;">AJ</div>
+            <div class="kanban-card-name">Aisha Joshi</div>
+          </div>
+          <div class="kanban-card-role">Frontend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">5 yrs</span>
+            <span class="kanban-card-score score-green">91%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#0EA5E9,#06B6D4);flex-shrink:0;">KN</div>
+            <div class="kanban-card-name">Kavya Nair</div>
+          </div>
+          <div class="kanban-card-role">Data Engineer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">4 yrs</span>
+            <span class="kanban-card-score score-green">76%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFERED -->
+      <div class="kanban-col col-purple">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Offered</span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#8B5CF6,#7C3AED);flex-shrink:0;">MR</div>
+            <div class="kanban-card-name">Manish Rao</div>
+          </div>
+          <div class="kanban-card-role">Product Manager</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">9 yrs</span>
+            <span class="kanban-card-score score-green">93%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#A78BFA,#8B5CF6);flex-shrink:0;">PK</div>
+            <div class="kanban-card-name">Priya Kapoor</div>
+          </div>
+          <div class="kanban-card-role">Data Analyst</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">5 yrs</span>
+            <span class="kanban-card-score score-green">87%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOINED -->
+      <div class="kanban-col col-joined">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Joined</span>
+          <span class="kanban-col-count">3</span>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#059669,#047857);flex-shrink:0;">RS</div>
+            <div class="kanban-card-name">Rahul Sharma</div>
+          </div>
+          <div class="kanban-card-role">Backend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">6 yrs</span>
+            <span class="kanban-card-score score-green">90%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#14B8A6,#0D9488);flex-shrink:0;">LM</div>
+            <div class="kanban-card-name">Lakshmi Menon</div>
+          </div>
+          <div class="kanban-card-role">Frontend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">4 yrs</span>
+            <span class="kanban-card-score score-green">84%</span>
+          </div>
+        </div>
+        <div class="kanban-card" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#065F46,#064E3B);flex-shrink:0;">AT</div>
+            <div class="kanban-card-name">Ankit Tiwari</div>
+          </div>
+          <div class="kanban-card-role">Data Engineer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">3 yrs</span>
+            <span class="kanban-card-score score-green">79%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- REJECTED -->
+      <div class="kanban-col col-rose">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Rejected</span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-card" style="opacity:0.6;" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:var(--border);color:var(--text-muted);flex-shrink:0;">AJ</div>
+            <div class="kanban-card-name">Aryan Joshi</div>
+          </div>
+          <div class="kanban-card-role">Data Engineer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">4 yrs</span>
+            <span class="kanban-card-score" style="background:rgba(244,63,94,0.1);color:#BE123C;">45%</span>
+          </div>
+        </div>
+        <div class="kanban-card" style="opacity:0.6;" onclick="location.href='modal-04-candidate-detail.html'">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="avatar" style="width:28px;height:28px;font-size:10px;background:var(--border);color:var(--text-muted);flex-shrink:0;">VN</div>
+            <div class="kanban-card-name">Vishal Nambiar</div>
+          </div>
+          <div class="kanban-card-role">Backend Developer</div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-exp">2 yrs</span>
+            <span class="kanban-card-score" style="background:rgba(244,63,94,0.1);color:#BE123C;">38%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="_interactions.js"></script>
+</body>
+</html>
